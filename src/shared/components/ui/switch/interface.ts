@@ -1,6 +1,7 @@
 /**
  * IMPORTS
  */
+import type { Control, FieldPath, FieldValues } from "react-hook-form";
 
 type SwitchProps = {
   checked: boolean;
@@ -10,7 +11,12 @@ type SwitchProps = {
   disabled?: boolean;
 };
 
+type SwitchControlledProps<T extends FieldValues> = Omit<SwitchProps, "checked" | "onCheckedChange"> & {
+  name: FieldPath<T>;
+  control: Control<T>;
+};
+
 /**
  * EXPORTS
  */
-export type { SwitchProps };
+export type { SwitchControlledProps, SwitchProps };

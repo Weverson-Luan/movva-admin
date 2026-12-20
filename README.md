@@ -85,3 +85,11 @@ então o F5 sempre busca de novo. Ícone e cor por ação em `components/operati
   (`POST /motoristas/cadastro`, transação no backend). A empresa vem da sessão; sem empresa na
   sessão, o usuário escolhe entre as ativas. CPF, telefone e CNH aceitam máscara: o service manda
   só os dígitos.
+
+## Tipos de atividade
+
+- `/tipos-atividades`: liga e desliga, por empresa, os tipos de atividade que o motorista pode marcar
+  no app (`GET /tipos-atividades/empresa` e `PATCH /tipos-atividades/:id/empresa`). Gestor (sessão com
+  empresa) gerencia a própria; admin sem empresa escolhe entre as ativas.
+- Desligado, o tipo some do app depois que ele sincroniza; o que já foi marcado continua valendo. Tipo
+  desativado no sistema aparece com o interruptor travado ("Desativado no sistema").

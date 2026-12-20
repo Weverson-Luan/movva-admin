@@ -11,6 +11,8 @@ import DetalheMotoristaRoute from "./routes/detalhe-motorista";
 import LoginRoute from "./routes/login";
 import MotoristasRoute from "./routes/motoristas";
 import NovoMotoristaRoute from "./routes/novo-motorista";
+import NovoTipoAtividadeRoute from "./routes/novo-tipo-atividade";
+import TiposAtividadesRoute from "./routes/tipos-atividades";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +29,8 @@ const router = createBrowserRouter([
           { path: ROUTES.motoristas, element: <MotoristasRoute /> },
           { path: ROUTES.novoMotorista, element: <NovoMotoristaRoute /> },
           { path: ROUTES.detalheMotorista, element: <DetalheMotoristaRoute /> },
+          { path: ROUTES.tiposAtividades, element: <TiposAtividadesRoute /> },
+          { path: ROUTES.novoTipoAtividade, element: <NovoTipoAtividadeRoute /> },
         ],
       },
     ],

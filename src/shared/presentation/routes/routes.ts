@@ -1,7 +1,7 @@
 /**
  * IMPORTS
  */
-import { LayoutDashboard, type LucideIcon, Users } from "lucide-react";
+import { LayoutDashboard, ListChecks, type LucideIcon, Users } from "lucide-react";
 
 // Fonte única dos caminhos. Nada de "/..." escrito à mão fora daqui.
 const ROUTES = {
@@ -11,6 +11,8 @@ const ROUTES = {
   novoMotorista: "/motoristas/novo",
   /** Use com `generatePath(ROUTES.detalheMotorista, { id })`. */
   detalheMotorista: "/motoristas/:id",
+  tiposAtividades: "/tipos-atividades",
+  novoTipoAtividade: "/tipos-atividades/novo",
 } as const;
 
 type MenuItem = {
@@ -23,6 +25,7 @@ type MenuItem = {
 const MENU_ITEMS: MenuItem[] = [
   { label: "Dashboard", path: ROUTES.dashboard, icon: LayoutDashboard },
   { label: "Motoristas", path: ROUTES.motoristas, icon: Users },
+  { label: "Tipos de atividade", path: ROUTES.tiposAtividades, icon: ListChecks },
 ];
 
 /**
