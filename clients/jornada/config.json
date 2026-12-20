@@ -1,0 +1,44 @@
+{
+  "name": "Jornada",
+  "slug": "jornada",
+  "supportEmail": "suporte@wltech.com.br",
+  "api": {
+    "DEV": "http://localhost:3333/api",
+    "HML": "https://movva-backend-production.up.railway.app/api",
+    "PROD": "https://movva-backend-production.up.railway.app/api"
+  },
+  "theme": {
+    "primary": "#357FD6",
+    "primaryText": "#FFFFFF",
+    "danger": "#EF4444",
+    "warning": "#F5A524",
+    "success": "#3FC48A",
+    "info": "#5B7CFA",
+    "radius": 12,
+    "radiusLg": 16
+  },
+  "palettes": {
+    "dark": {
+      "background": "#07070F",
+      "sidebar": "#0B0B16",
+      "surface": "#10101C",
+      "border": "#1E1E30",
+      "text": "#F4F4F8",
+      "muted": "#8B8BA3"
+    },
+    "light": {
+      "background": "#F4F5F9",
+      "sidebar": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "border": "#E2E4EC",
+      "text": "#14151C",
+      "muted": "#666A7D"
+    }
+  },
+  "features": {
+    "delivery": true,
+    "maintenance": true,
+    "tripDocuments": true,
+    "liveJourney": true
+  }
+}

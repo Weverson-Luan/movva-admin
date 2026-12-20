@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/*
+ * White label: só cores do tema do cliente. A paleta padrão do Tailwind é removida,
+ * então `bg-gray-200` nem existe. Os valores chegam como --brand-* (vite.config.ts).
+ */
+@theme {
+  --color-*: initial;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-text: var(--brand-primary-text);
+  --color-background: var(--brand-background);
+  --color-sidebar: var(--brand-sidebar);
+  --color-surface: var(--brand-surface);
+  --color-border: var(--brand-border);
+  --color-text: var(--brand-text);
+  --color-muted: var(--brand-muted);
+  --color-danger: var(--brand-danger);
+  --color-warning: var(--brand-warning);
+  --color-success: var(--brand-success);
+  --color-info: var(--brand-info);
+  --radius-brand: var(--brand-radius);
+  --radius-brand-lg: var(--brand-radius-lg);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background font-sans text-text antialiased;
+  }
+
+  /* O Tailwind 4 deixa botão com cursor padrão; aqui todo clicável mostra a mãozinha. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="switch"],
+  select,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,87 @@
+# Movva Admin
+
+Painel web de gestão logística do white label Movva. Um código, **um build por cliente**,
+como no app mobile (`apps/movva`).
+
+## Stack
+
+Vite · React 19 · TypeScript · Tailwind 4 · tailwind-variants · React Query · Recharts · React Router · Biome
+
+## Comandos
+
+```bash
+pnpm install
+CLIENT=jornada pnpm dev                     # dev com o tema/API do cliente (padrão: movva)
+CLIENT=cinbal APP_ENV=PROD pnpm build       # gera dist/cinbal
+pnpm check                                  # biome + typecheck
+```
+
+- `CLIENT`: pasta em `clients/<cliente>/config.json`.
+- `APP_ENV` (`DEV` | `HML` | `PROD`): escolhe `api.<APP_ENV>` do cliente. Nunca `NODE_ENV`.
+
+## White label
+
+- O `vite.config.ts` lê o `config.json`, injeta `__BRAND__` (lido por `src/shared/brand`) e
+  escreve o tema como CSS variables `--brand-*` no `<head>` do HTML (sem piscar).
+- A paleta padrão do Tailwind está desligada (`--color-*: initial`): só existem as cores do tema
+  (`bg-primary`, `text-muted`, `border-border`, `bg-surface`...). Opacidade é permitida (`bg-primary/15`).
+- Onde `className` não chega (Recharts, SVG): `useTheme()`.
+- Comportamento por cliente: `features` do `config.json` + `useFeature` / `<Feature>`. Nunca `if (client === ...)`.
+- Chave nova no `config.json`: em **todos** os clientes + tipo `Brand` (`src/shared/brand/brand.ts`).
+- Favicon: `clients/<cliente>/favicon.png` (PNG quadrado, 256 px, gerado do `icon.png` do app). O
+  `vite.config.ts` serve no dev, copia para `dist/<cliente>/favicon.png` e põe o `<link rel="icon">`
+  no HTML. Cliente sem o arquivo não builda. Para gerar: `sips -Z 256 <icon.png> --out clients/<cliente>/favicon.png`.
+
+## Arquitetura (igual ao app)
+
+```txt
+shared/interfaces/http (DTO) → modules/<m>/domain/repositories (contrato)
+  → modules/<m>/data/repositories (impl) → modules/<m>/domain/use-cases (service)
+  → modules/<m>/factories → presentation/hooks (React Query)
+  → presentation/view-model → presentation/view → src/app/routes (rota)
+```
+
+```txt
+src/
+├── app/                 providers, router, layouts e rotas (rota só liga ViewModel e View)
+├── modules/
+│   └── dashboard/
+│       ├── domain/      contrato + service (TS puro)
+│       ├── data/        repositórios (DashboardRepository → GET /painel/resumo)
+│       ├── factories/   escolhe a implementação
+│       ├── components/  indicator-card, trips-volume-chart
+│       └── presentation/{hooks,view-model,view}
+│   ├── motoristas/      lista (GET /motoristas) e cadastro (POST /motoristas/cadastro)
+│   └── empresas/        empresas ativas para escolher no cadastro (GET /empresas)
+├── shared/              brand, components/ui, data/infra/http, domain/errors, utils
+└── styles/index.css     tokens do tema
+```
+
+- Erros: o interceptor do `apiClient` converte em `AppError` com a mensagem do backend; o service
+  relança; consultas mostram toast pelo `QueryCache`, mutations com `onError: showErrorToast`.
+- Componente = pasta com `index.tsx`, `interface.ts`, `<nome>.variants.ts` e `constants.ts` (opcional).
+- Caminhos de rota só em `src/shared/presentation/routes/routes.ts` (`ROUTES`, `MENU_ITEMS`).
+
+## Dashboard
+
+Os dados vêm do backend, em `GET /painel/resumo` (contrato em
+`src/shared/interfaces/http/dashboard/dashboard-resumo.ts`), pelo `DashboardRepository`. O service
+manda o fuso do navegador (os dias do gráfico) e, se informado, o `empresaId`.
+Situações do gráfico, derivadas no backend: cancelada (`ativo = false`) > com alerta
+(descumprimento numa atividade da viagem) > concluída (`fimEm`) / em andamento.
+
+Abaixo do gráfico, a **linha do tempo** (`GET /painel/linha-do-tempo`, contrato em
+`src/shared/interfaces/http/dashboard/linha-do-tempo.ts`): o que os motoristas da empresa da
+sessão fizeram (atividade, abastecimento, assinatura/contestação de jornada, manutenção, início e
+fim de viagem, entrega), do mais recente ao mais antigo. `useInfiniteQuery` com cursor
+(`antesDe` + `antesDoEvento` ← `proximoCursor`), cards estilo post, um abaixo do outro na largura toda (fundo suave na cor da ação, sem foto), "Carregar mais" e polling a cada 1 min; o cache é só em memória,
+então o F5 sempre busca de novo. Ícone e cor por ação em `components/operations-timeline/constants.ts`.
+
+## Motoristas
+
+- `/motoristas`: lista paginada. Gestor (sessão com empresa) vê só os da empresa dele; admin sem
+  empresa vê todos.
+- `/motoristas/novo`: cria o acesso ao app e os dados de motorista numa chamada só
+  (`POST /motoristas/cadastro`, transação no backend). A empresa vem da sessão; sem empresa na
+  sessão, o usuário escolhe entre as ativas. CPF, telefone e CNH aceitam máscara: o service manda
+  só os dígitos.
