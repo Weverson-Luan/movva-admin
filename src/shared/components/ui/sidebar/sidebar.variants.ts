@@ -27,7 +27,32 @@ const sidebarItemVariants = tv({
   defaultVariants: { state: "idle" },
 });
 
+// Grupo do menu: a seta gira ao abrir; as páginas ficam recuadas sob uma linha à esquerda.
+const sidebarGroupVariants = tv({
+  slots: {
+    chevron: "shrink-0 transition-transform",
+    itens: "mt-1 ml-5 flex flex-col gap-1 border-l border-border pl-3",
+  },
+  variants: {
+    open: {
+      true: { chevron: "rotate-180" },
+      false: { chevron: "" },
+    },
+  },
+});
+
+const sidebarSubItemVariants = tv({
+  base: "rounded-brand px-3 py-2 text-sm font-medium transition-colors",
+  variants: {
+    state: {
+      active: "bg-primary/15 text-text",
+      idle: "text-muted hover:bg-surface hover:text-text",
+    },
+  },
+  defaultVariants: { state: "idle" },
+});
+
 /**
  * EXPORTS
  */
-export { sidebarItemVariants, sidebarVariants };
+export { sidebarGroupVariants, sidebarItemVariants, sidebarSubItemVariants, sidebarVariants };

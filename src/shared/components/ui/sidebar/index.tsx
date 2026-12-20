@@ -6,6 +6,7 @@ import { NavLink } from "react-router";
 import { Switch } from "@/shared/components/ui/switch";
 import type { SidebarProps } from "./interface";
 import { sidebarItemVariants, sidebarVariants } from "./sidebar.variants";
+import { SidebarGroup } from "./sidebar-group";
 
 const Sidebar = ({ appName, appDescription, items, isModoEscuro, onAlternarModo }: SidebarProps) => {
   const styles = sidebarVariants();
@@ -24,19 +25,23 @@ const Sidebar = ({ appName, appDescription, items, isModoEscuro, onAlternarModo 
       </div>
 
       <nav className={styles.nav()}>
-        {items.map(({ label, path, icon: Icon }) => (
-          <NavLink
-            key={path}
-            to={path}
-            // Só a raiz ("/") precisa de rota exata; os outros itens ficam ativos nas subpáginas
-            // (ex.: "Motoristas" em /motoristas/novo).
-            end={path === "/"}
-            className={({ isActive }) => sidebarItemVariants({ state: isActive ? "active" : "idle" })}
-          >
-            <Icon size={18} aria-hidden />
-            {label}
-          </NavLink>
-        ))}
+        {items.map((item) =>
+          "itens" in item ? (
+            <SidebarGroup key={item.label} label={item.label} icon={item.icon} itens={item.itens} />
+          ) : (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              // Só a raiz ("/") precisa de rota exata; os outros itens ficam ativos nas subpáginas
+              // (ex.: "Motoristas" em /motoristas/novo).
+              end={item.path === "/"}
+              className={({ isActive }) => sidebarItemVariants({ state: isActive ? "active" : "idle" })}
+            >
+              <item.icon size={18} aria-hidden />
+              {item.label}
+            </NavLink>
+          ),
+        )}
       </nav>
 
       <div className={styles.colorMode()}>
