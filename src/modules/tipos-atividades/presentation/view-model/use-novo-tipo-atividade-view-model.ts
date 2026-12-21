@@ -4,12 +4,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type Control, useForm, useWatch } from "react-hook-form";
 import { useNavigate } from "react-router";
-import { gerarSlugTipoAtividade } from "@/modules/tipos-atividades/domain/rules/slug-tipo-atividade";
 import { useCriarTipoAtividade } from "@/modules/tipos-atividades/presentation/hooks/use-criar-tipo-atividade";
 import {
   type NovoTipoAtividadeFormData,
   novoTipoAtividadeSchema,
 } from "@/modules/tipos-atividades/presentation/schemas/novo-tipo-atividade.schema";
+import { gerarSlug } from "@/shared/domain/rules/gerar-slug";
 import type { CategoriaTipoAtividade } from "@/shared/interfaces/http/atividades/atividade";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 import { showSuccessToast } from "@/shared/utils/toast";
@@ -49,7 +49,7 @@ const useNovoTipoAtividadeViewModel = (): NovoTipoAtividadeViewModel => {
   });
 
   const nome = useWatch({ control, name: "nome" });
-  const identificador = gerarSlugTipoAtividade(nome);
+  const identificador = gerarSlug(nome);
 
   const onSubmit = handleSubmit((dados) => {
     criarTipoAtividade.mutate(dados, {

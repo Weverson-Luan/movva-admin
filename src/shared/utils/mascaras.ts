@@ -27,7 +27,20 @@ const formatarTelefone = (valor: string): string => {
   return `(${ddd}) ${numero.slice(0, corte)}-${numero.slice(corte)}`;
 };
 
+/** CNPJ enquanto digita: 00.000.000/0000-00 (para nos 14 dígitos). */
+const formatarCnpj = (valor: string): string => {
+  const digitos = somenteDigitos(valor, 14);
+  return digitos
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1/$2")
+    .replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+};
+
+/** CEP enquanto digita: 00000-000 (para nos 8 dígitos). */
+const formatarCep = (valor: string): string => somenteDigitos(valor, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+
 /**
  * EXPORTS
  */
-export { formatarCpf, formatarTelefone };
+export { formatarCep, formatarCnpj, formatarCpf, formatarTelefone };

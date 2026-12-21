@@ -2,7 +2,7 @@
  * IMPORTS
  */
 import type { LucideIcon } from "lucide-react";
-import type { MenuItem, MenuSubItem } from "@/shared/presentation/routes/routes";
+import type { MenuItem, MenuLink, MenuSubItem } from "@/shared/presentation/routes/routes";
 
 type SidebarProps = {
   appName: string;
@@ -18,7 +18,12 @@ type SidebarGroupProps = {
   itens: MenuSubItem[];
 };
 
+type SidebarSubGroupProps = {
+  label: string;
+  itens: MenuLink[];
+};
+
 /**
  * EXPORTS
  */
-export type { SidebarGroupProps, SidebarProps };
+export type { SidebarGroupProps, SidebarProps, SidebarSubGroupProps };

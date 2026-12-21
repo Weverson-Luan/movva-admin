@@ -32,6 +32,7 @@ const sidebarGroupVariants = tv({
   slots: {
     chevron: "shrink-0 transition-transform",
     itens: "mt-1 ml-5 flex flex-col gap-1 border-l border-border pl-3",
+    subItens: "mt-1 ml-3 flex flex-col gap-1 border-l border-border pl-3",
   },
   variants: {
     open: {

@@ -2,8 +2,8 @@
  * IMPORTS
  */
 import type { ITiposAtividadesRepository } from "@/modules/tipos-atividades/domain/repositories/tipos-atividades-repository";
-import { gerarSlugTipoAtividade } from "@/modules/tipos-atividades/domain/rules/slug-tipo-atividade";
 import { AppError, UnexpectedError } from "@/shared/domain/errors";
+import { gerarSlug } from "@/shared/domain/rules/gerar-slug";
 import type { CategoriaTipoAtividade } from "@/shared/interfaces/http/atividades/atividade";
 import type { TipoAtividadeCriadoResponse } from "@/shared/interfaces/http/tipos-atividades/criar-tipo-atividade";
 
@@ -28,7 +28,7 @@ class CriarTipoAtividadeService {
       const nome = entrada.nome.trim();
       const descricao = entrada.descricao.trim();
       return await this.tiposAtividadesRepository.criar({
-        slug: gerarSlugTipoAtividade(nome),
+        slug: gerarSlug(nome),
         nome,
         descricao: descricao === "" ? null : descricao,
         categoria: entrada.categoria,
