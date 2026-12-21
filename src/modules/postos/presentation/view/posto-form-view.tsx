@@ -62,7 +62,12 @@ const PostoFormView: FC<PostoFormViewModel> = ({
             placeholder="Ex.: Posto Graal Contagem"
             autoFocus
           />
-          <InputControlled control={control} name="razaoSocial" label="Razão social (opcional)" />
+          <InputControlled
+            control={control}
+            name="razaoSocial"
+            label="Razão social (opcional)"
+            placeholder="Ex.: Auto Posto Graal Ltda"
+          />
           <InputControlled
             control={control}
             name="cnpj"
@@ -119,9 +124,14 @@ const PostoFormView: FC<PostoFormViewModel> = ({
             placeholder="Ex.: Av. João César de Oliveira"
           />
           <InputControlled control={control} name="endereco.numero" label="Número" placeholder="Ex.: 1500 ou S/N" />
-          <InputControlled control={control} name="endereco.complemento" label="Complemento (opcional)" />
-          <InputControlled control={control} name="endereco.bairro" label="Bairro" />
-          <InputControlled control={control} name="endereco.cidade" label="Cidade" />
+          <InputControlled
+            control={control}
+            name="endereco.complemento"
+            label="Complemento (opcional)"
+            placeholder="Ex.: Galpão 2, Sala 10"
+          />
+          <InputControlled control={control} name="endereco.bairro" label="Bairro" placeholder="Ex.: Centro" />
+          <InputControlled control={control} name="endereco.cidade" label="Cidade" placeholder="Ex.: Betim" />
           <SelectControlled
             control={control}
             name="endereco.uf"

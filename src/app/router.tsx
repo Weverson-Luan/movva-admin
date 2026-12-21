@@ -9,17 +9,22 @@ import AdminLayout from "./layouts/admin-layout";
 import CombustiveisRoute from "./routes/combustiveis";
 import DashboardRoute from "./routes/dashboard";
 import DetalheMotoristaRoute from "./routes/detalhe-motorista";
+import EditarFornecedorRoute from "./routes/editar-fornecedor";
 import EditarPostoRoute from "./routes/editar-posto";
 import FormasPagamentoRoute from "./routes/formas-pagamento";
+import FornecedoresRoute from "./routes/fornecedores";
 import LoginRoute from "./routes/login";
 import MotoristasRoute from "./routes/motoristas";
 import NovaFormaPagamentoRoute from "./routes/nova-forma-pagamento";
 import NovoCombustivelRoute from "./routes/novo-combustivel";
+import NovoFornecedorRoute from "./routes/novo-fornecedor";
 import NovoMotoristaRoute from "./routes/novo-motorista";
 import NovoPostoRoute from "./routes/novo-posto";
 import NovoTipoAtividadeRoute from "./routes/novo-tipo-atividade";
+import NovoTipoManutencaoRoute from "./routes/novo-tipo-manutencao";
 import PostosRoute from "./routes/postos";
 import TiposAtividadesRoute from "./routes/tipos-atividades";
+import TiposManutencaoRoute from "./routes/tipos-manutencao";
 
 const router = createBrowserRouter([
   {
@@ -45,6 +50,11 @@ const router = createBrowserRouter([
           { path: ROUTES.novoCombustivel, element: <NovoCombustivelRoute /> },
           { path: ROUTES.formasPagamento, element: <FormasPagamentoRoute /> },
           { path: ROUTES.novaFormaPagamento, element: <NovaFormaPagamentoRoute /> },
+          { path: ROUTES.tiposManutencao, element: <TiposManutencaoRoute /> },
+          { path: ROUTES.novoTipoManutencao, element: <NovoTipoManutencaoRoute /> },
+          { path: ROUTES.fornecedores, element: <FornecedoresRoute /> },
+          { path: ROUTES.novoFornecedor, element: <NovoFornecedorRoute /> },
+          { path: ROUTES.editarFornecedor, element: <EditarFornecedorRoute /> },
         ],
       },
     ],

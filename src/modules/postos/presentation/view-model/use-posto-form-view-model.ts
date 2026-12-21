@@ -5,13 +5,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo } from "react";
 import { type Control, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
+import { ENDERECO_VAZIO, toEnderecoFormulario } from "@/modules/enderecos/presentation/schemas/endereco.schema";
+import { type OpcaoSelecao, UFS } from "@/modules/enderecos/presentation/view-model/opcoes-endereco";
 import { usePosto } from "@/modules/postos/presentation/hooks/use-posto";
 import { useSalvarPosto } from "@/modules/postos/presentation/hooks/use-salvar-posto";
 import { type PostoFormData, postoSchema } from "@/modules/postos/presentation/schemas/posto.schema";
-import { type OpcaoSelecao, UFS } from "@/modules/postos/presentation/view-model/opcoes-posto";
 import type { PostoResponse } from "@/shared/interfaces/http/postos/posto";
 import { ROUTES } from "@/shared/presentation/routes/routes";
-import { formatarCep, formatarCnpj, formatarTelefone } from "@/shared/utils/mascaras";
+import { formatarCnpj, formatarTelefone } from "@/shared/utils/mascaras";
 import { showSuccessToast } from "@/shared/utils/toast";
 
 type PostoFormViewModel = {
@@ -36,7 +37,7 @@ const FORMULARIO_VAZIO: PostoFormData = {
   telefone: "",
   email: "",
   conveniado: false,
-  endereco: { cep: "", rua: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "" },
+  endereco: ENDERECO_VAZIO,
 };
 
 /** Posto da API → formulário (com as máscaras de CNPJ, telefone e CEP). */
@@ -49,17 +50,7 @@ const toFormulario = (posto: PostoResponse): PostoFormData => ({
   telefone: posto.telefone ? formatarTelefone(posto.telefone) : "",
   email: posto.email ?? "",
   conveniado: posto.conveniado,
-  endereco: posto.endereco
-    ? {
-        cep: formatarCep(posto.endereco.cep),
-        rua: posto.endereco.rua,
-        numero: posto.endereco.numero,
-        complemento: posto.endereco.complemento ?? "",
-        bairro: posto.endereco.bairro,
-        cidade: posto.endereco.cidade,
-        uf: posto.endereco.uf,
-      }
-    : FORMULARIO_VAZIO.endereco,
+  endereco: toEnderecoFormulario(posto.endereco),
 });
 
 // Um formulário para criar (/postos/novo) e editar (/postos/:id): na edição, carrega o posto.

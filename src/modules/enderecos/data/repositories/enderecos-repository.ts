@@ -2,7 +2,7 @@
  * IMPORTS
  */
 import type { AxiosInstance } from "axios";
-import type { IEnderecosRepository } from "@/modules/postos/domain/repositories/enderecos-repository";
+import type { IEnderecosRepository } from "@/modules/enderecos/domain/repositories/enderecos-repository";
 import type { ApiResponse } from "@/shared/interfaces/http/api-response";
 import type {
   CriarEnderecoRequest,

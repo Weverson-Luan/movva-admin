@@ -1,7 +1,7 @@
 /**
  * IMPORTS
  */
-import { EnderecosRepository } from "@/modules/postos/data/repositories/enderecos-repository";
+import { EnderecosRepository } from "@/modules/enderecos/data/repositories/enderecos-repository";
 import { PostosRepository } from "@/modules/postos/data/repositories/postos-repository";
 import { BuscarPostoService } from "@/modules/postos/domain/use-cases/buscar-posto.service";
 import { DefinirPostoAtivoService } from "@/modules/postos/domain/use-cases/definir-posto-ativo.service";
