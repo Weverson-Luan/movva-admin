@@ -8,7 +8,8 @@ const fornecedoresListaVariants = tv({
   slots: {
     root: "overflow-hidden rounded-brand-lg border border-border bg-surface/80",
     list: "divide-y divide-border/60",
-    row: "flex items-center justify-between gap-6 px-5 py-4",
+    // Sob o mouse: fundo suave e uma barra na cor da marca à esquerda.
+    row: "flex items-center justify-between gap-6 px-5 py-4 transition hover:bg-primary/5 hover:shadow-[inset_3px_0_0_var(--brand-primary)]",
     info: "flex min-w-0 flex-1 flex-col gap-1 text-left",
     nameLine: "flex flex-wrap items-center gap-2",
     name: "font-medium text-text hover:text-primary",

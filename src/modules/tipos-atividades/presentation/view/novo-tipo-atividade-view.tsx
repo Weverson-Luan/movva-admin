@@ -17,6 +17,7 @@ const NovoTipoAtividadeView: FC<NovoTipoAtividadeViewModel> = ({
   control,
   categorias,
   identificador,
+  isDirecaoVisivel,
   isSubmitting,
   onCancelar,
   onSubmit,
@@ -54,13 +55,15 @@ const NovoTipoAtividadeView: FC<NovoTipoAtividadeViewModel> = ({
               placeholder="Sem ordem, vai para o fim"
               inputMode="numeric"
             />
-            <div className="flex items-center justify-between gap-4 rounded-brand border border-border px-4 py-3 md:col-span-2">
-              <div className="flex flex-col">
-                <span className="text-sm font-medium text-text">Conta como direção</span>
-                <span className="text-xs text-muted">Entra no cálculo de direção contínua.</span>
+            {isDirecaoVisivel ? (
+              <div className="flex items-center justify-between gap-4 rounded-brand border border-border px-4 py-3 md:col-span-2">
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium text-text">Conta como direção</span>
+                  <span className="text-xs text-muted">Entra no cálculo de direção contínua.</span>
+                </div>
+                <SwitchControlled control={control} name="contaComoDirecao" label="Conta como direção" />
               </div>
-              <SwitchControlled control={control} name="contaComoDirecao" label="Conta como direção" />
-            </div>
+            ) : null}
           </div>
         </Card>
 

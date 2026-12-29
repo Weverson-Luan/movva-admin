@@ -2,8 +2,8 @@
  * IMPORTS
  */
 import { Skeleton } from "@/shared/components/ui/skeleton";
+import { LINHAS_CARREGANDO } from "@/shared/components/ui/skeleton/constants";
 import { Switch } from "@/shared/components/ui/switch";
-import { LINHAS_CARREGANDO } from "./constants";
 import { formasPagamentoListaVariants } from "./formas-pagamento-lista.variants";
 import type { FormasPagamentoListaProps } from "./interface";
 

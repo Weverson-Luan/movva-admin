@@ -9,6 +9,8 @@ import { useTiposAtividadesDaEmpresa } from "@/modules/tipos-atividades/presenta
 import { useSessionStore } from "@/shared/data/store/session/session-store";
 import type { CategoriaTipoAtividade } from "@/shared/interfaces/http/atividades/atividade";
 import type { TipoAtividadeDaEmpresaResponse } from "@/shared/interfaces/http/tipos-atividades/tipo-atividade-da-empresa";
+import type { PaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
+import { usePaginacaoLocal } from "@/shared/presentation/hooks/use-paginacao-local";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 
 /** Opção do seletor de empresa (só para o admin). */
@@ -44,7 +46,9 @@ type TiposAtividadesViewModel = {
   /** Admin ainda sem empresa escolhida: nada a listar. */
   isAguardandoEmpresa: boolean;
   isLoading: boolean;
+  /** Só os da página atual. */
   itens: TipoAtividadeItem[];
+  paginacao: PaginacaoDaLista;
   onAlternarTipo: (tipoAtividadeId: string, ativo: boolean) => void;
   /** Cria um tipo novo (vale para todas as empresas). */
   onNovoTipo: () => void;
@@ -85,10 +89,12 @@ const useTiposAtividadesViewModel = (): TiposAtividadesViewModel => {
     [empresasAtivas.data],
   );
 
-  const itens = useMemo(
+  const todosOsItens = useMemo(
     () => (tiposAtividades.data ?? []).map((tipo) => toTipoAtividadeItem(tipo, alterandoId)),
     [tiposAtividades.data, alterandoId],
   );
+
+  const { itens, paginacao } = usePaginacaoLocal(todosOsItens, "tipos de atividade");
 
   const nomeDaEmpresaSelecionada = empresas.find((empresa) => empresa.value === empresaSelecionada)?.label;
 
@@ -107,6 +113,7 @@ const useTiposAtividadesViewModel = (): TiposAtividadesViewModel => {
     isAguardandoEmpresa,
     isLoading: !isAguardandoEmpresa && tiposAtividades.isLoading,
     itens,
+    paginacao,
     onAlternarTipo: (tipoAtividadeId, ativo) => definirTipo.mutate({ tipoAtividadeId, ativo, empresaId }),
     onNovoTipo: () => navigate(ROUTES.novoTipoAtividade),
   };

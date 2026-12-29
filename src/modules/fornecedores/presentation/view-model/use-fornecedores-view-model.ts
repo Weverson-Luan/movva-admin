@@ -15,6 +15,7 @@ import {
 } from "@/modules/fornecedores/presentation/view-model/opcoes-fornecedor";
 import { useSessionStore } from "@/shared/data/store/session/session-store";
 import type { FornecedorResponse } from "@/shared/interfaces/http/fornecedores/fornecedor";
+import { type PaginacaoDaLista, usePaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 import { SEM_VALOR } from "@/shared/utils/datas";
 import { formatarCnpj } from "@/shared/utils/mascaras";
@@ -55,17 +56,12 @@ type FornecedoresViewModel = {
   isLoading: boolean;
   itens: FornecedorItem[];
   textoVazio: string;
-  resumoPaginacao: string;
-  podeVoltar: boolean;
-  podeAvancar: boolean;
-  onPaginaAnterior: () => void;
-  onProximaPagina: () => void;
+  paginacao: PaginacaoDaLista;
   onNovoFornecedor: () => void;
   onAbrirFornecedor: (fornecedorId: string) => void;
   onAlternarFornecedor: (fornecedorId: string, ativo: boolean) => void;
 };
 
-const FORNECEDORES_POR_PAGINA = 20;
 /** Espera depois da última tecla antes de buscar. */
 const ESPERA_DA_BUSCA_MS = 300;
 
@@ -85,7 +81,8 @@ const useFornecedoresViewModel = (): FornecedoresViewModel => {
   const empresaDaSessao = useSessionStore((state) => state.usuario?.empresa ?? null);
   const isEscolhendoEmpresa = empresaDaSessao === null;
   const [empresaSelecionada, setEmpresaSelecionada] = useState("");
-  const [pagina, setPagina] = useState(1);
+  const paginacao = usePaginacaoDaLista();
+  const { onIrParaPagina } = paginacao;
   const [busca, setBusca] = useState("");
   const [buscaAplicada, setBuscaAplicada] = useState("");
   const [situacao, setSituacao] = useState<FiltroSituacao>("todos");
@@ -94,20 +91,20 @@ const useFornecedoresViewModel = (): FornecedoresViewModel => {
   useEffect(() => {
     const espera = setTimeout(() => {
       setBuscaAplicada(busca.trim());
-      setPagina(1);
+      onIrParaPagina(1);
     }, ESPERA_DA_BUSCA_MS);
     return () => clearTimeout(espera);
-  }, [busca]);
+  }, [busca, onIrParaPagina]);
 
   const empresasAtivas = useEmpresasAtivas(isEscolhendoEmpresa);
   // Gestor: sem empresaId (o backend usa a da sessão). Admin: a escolhida.
   const empresaId = isEscolhendoEmpresa ? empresaSelecionada || undefined : undefined;
   const isAguardandoEmpresa = isEscolhendoEmpresa && !empresaSelecionada;
 
-  const { data, isLoading } = useFornecedores(
+  const { data, isLoading, isPlaceholderData } = useFornecedores(
     {
-      pagina,
-      limite: FORNECEDORES_POR_PAGINA,
+      pagina: paginacao.pagina,
+      limite: paginacao.limite,
       empresaId,
       ativo: ATIVO_POR_SITUACAO[situacao],
       busca: buscaAplicada || undefined,
@@ -130,8 +127,6 @@ const useFornecedoresViewModel = (): FornecedoresViewModel => {
     () => (data?.itens ?? []).map((fornecedor) => toFornecedorItem(fornecedor, alterandoId)),
     [data, alterandoId],
   );
-  const totalPaginas = data?.totalPaginas ?? 0;
-  const total = data?.total ?? 0;
   const nomeDaEmpresaSelecionada = empresas.find((empresa) => empresa.value === empresaSelecionada)?.label;
   const isFiltrando = buscaAplicada !== "" || situacao !== "todos";
 
@@ -148,7 +143,7 @@ const useFornecedoresViewModel = (): FornecedoresViewModel => {
     empresaSelecionada,
     onSelecionarEmpresa: (id) => {
       setEmpresaSelecionada(id);
-      setPagina(1);
+      onIrParaPagina(1);
     },
     isAguardandoEmpresa,
     busca,
@@ -157,19 +152,18 @@ const useFornecedoresViewModel = (): FornecedoresViewModel => {
     situacao,
     onFiltrarSituacao: (novaSituacao) => {
       setSituacao(novaSituacao);
-      setPagina(1);
+      onIrParaPagina(1);
     },
     isLoading: !isAguardandoEmpresa && isLoading,
     itens,
     textoVazio: isFiltrando ? "Nenhum fornecedor encontrado com esses filtros." : "Nenhum fornecedor cadastrado.",
-    resumoPaginacao:
-      total === 0
-        ? "Nenhum fornecedor"
-        : `${total} fornecedor${total === 1 ? "" : "es"} · página ${pagina} de ${Math.max(totalPaginas, 1)}`,
-    podeVoltar: pagina > 1,
-    podeAvancar: pagina < totalPaginas,
-    onPaginaAnterior: () => setPagina((atual) => Math.max(1, atual - 1)),
-    onProximaPagina: () => setPagina((atual) => atual + 1),
+    paginacao: {
+      ...paginacao,
+      total: data?.total ?? 0,
+      totalPaginas: data?.totalPaginas ?? 0,
+      nomeDosItens: "fornecedores",
+      isTrocandoPagina: isPlaceholderData,
+    },
     // O admin leva a empresa já escolhida para o formulário.
     onNovoFornecedor: () =>
       navigate(

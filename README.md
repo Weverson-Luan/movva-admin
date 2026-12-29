@@ -61,6 +61,8 @@ src/
   relança; consultas mostram toast pelo `QueryCache`, mutations com `onError: showErrorToast`.
 - Componente = pasta com `index.tsx`, `interface.ts`, `<nome>.variants.ts` e `constants.ts` (opcional).
 - Caminhos de rota só em `src/shared/presentation/routes/routes.ts` (`ROUTES`, `MENU_ITEMS`).
+- A trilha acima do título (Dashboard › Abastecimento › Postos) sai de `MENU_ITEMS`, pelo `PageHeader`:
+  página nova no menu já ganha a sua.
 
 ## Dashboard
 

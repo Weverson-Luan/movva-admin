@@ -11,6 +11,8 @@ import type {
   CategoriaTipoManutencao,
   TipoManutencaoDaEmpresaResponse,
 } from "@/shared/interfaces/http/tipos-manutencao/tipo-manutencao-da-empresa";
+import type { PaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
+import { usePaginacaoLocal } from "@/shared/presentation/hooks/use-paginacao-local";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 
 /** Opção do seletor de empresa (só para o admin). */
@@ -48,7 +50,9 @@ type TiposManutencaoViewModel = {
   /** Admin ainda sem empresa escolhida: nada a listar. */
   isAguardandoEmpresa: boolean;
   isLoading: boolean;
+  /** Só os da página atual. */
   itens: TipoManutencaoItem[];
+  paginacao: PaginacaoDaLista;
   onAlternarTipo: (tipoManutencaoId: string, ativo: boolean) => void;
   onNovoTipo: () => void;
 };
@@ -92,10 +96,12 @@ const useTiposManutencaoViewModel = (): TiposManutencaoViewModel => {
     [empresasAtivas.data],
   );
 
-  const itens = useMemo(
+  const todosOsItens = useMemo(
     () => (tiposManutencao.data ?? []).map((tipo) => toTipoManutencaoItem(tipo, alterandoId)),
     [tiposManutencao.data, alterandoId],
   );
+
+  const { itens, paginacao } = usePaginacaoLocal(todosOsItens, "tipos de manutenção");
 
   const nomeDaEmpresaSelecionada = empresas.find((empresa) => empresa.value === empresaSelecionada)?.label;
 
@@ -114,6 +120,7 @@ const useTiposManutencaoViewModel = (): TiposManutencaoViewModel => {
     isAguardandoEmpresa,
     isLoading: !isAguardandoEmpresa && tiposManutencao.isLoading,
     itens,
+    paginacao,
     onAlternarTipo: (tipoManutencaoId, ativo) => definirTipo.mutate({ tipoManutencaoId, ativo, empresaId }),
     // O admin leva a empresa já escolhida para o formulário.
     onNovoTipo: () =>

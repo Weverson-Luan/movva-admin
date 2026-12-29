@@ -7,6 +7,7 @@ import { TiposAtividadesLista } from "@/modules/tipos-atividades/components/tipo
 import type { TiposAtividadesViewModel } from "@/modules/tipos-atividades/presentation/view-model/use-tipos-atividades-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { Pagination } from "@/shared/components/ui/pagination";
 import { Select } from "@/shared/components/ui/select";
 
 const TiposAtividadesView: FC<TiposAtividadesViewModel> = ({
@@ -21,6 +22,7 @@ const TiposAtividadesView: FC<TiposAtividadesViewModel> = ({
   isAguardandoEmpresa,
   isLoading,
   itens,
+  paginacao,
   onAlternarTipo,
   onNovoTipo,
 }) => {
@@ -59,7 +61,10 @@ const TiposAtividadesView: FC<TiposAtividadesViewModel> = ({
             Escolha a empresa para ver e gerenciar os tipos de atividade.
           </div>
         ) : (
-          <TiposAtividadesLista itens={itens} isLoading={isLoading} onAlternarTipo={onAlternarTipo} />
+          <>
+            <TiposAtividadesLista itens={itens} isLoading={isLoading} onAlternarTipo={onAlternarTipo} />
+            {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
+          </>
         )}
       </div>
     </section>

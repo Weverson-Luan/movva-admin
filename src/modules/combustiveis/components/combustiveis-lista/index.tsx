@@ -2,9 +2,9 @@
  * IMPORTS
  */
 import { Skeleton } from "@/shared/components/ui/skeleton";
+import { LINHAS_CARREGANDO } from "@/shared/components/ui/skeleton/constants";
 import { Switch } from "@/shared/components/ui/switch";
 import { combustiveisListaVariants } from "./combustiveis-lista.variants";
-import { LINHAS_CARREGANDO } from "./constants";
 import type { CombustiveisListaProps } from "./interface";
 
 const CombustiveisLista = ({ itens, isLoading, onAlternarCombustivel }: CombustiveisListaProps) => {

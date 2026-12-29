@@ -7,6 +7,7 @@ import { TiposManutencaoLista } from "@/modules/tipos-manutencao/components/tipo
 import type { TiposManutencaoViewModel } from "@/modules/tipos-manutencao/presentation/view-model/use-tipos-manutencao-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { Pagination } from "@/shared/components/ui/pagination";
 import { Select } from "@/shared/components/ui/select";
 
 const TiposManutencaoView: FC<TiposManutencaoViewModel> = ({
@@ -21,6 +22,7 @@ const TiposManutencaoView: FC<TiposManutencaoViewModel> = ({
   isAguardandoEmpresa,
   isLoading,
   itens,
+  paginacao,
   onAlternarTipo,
   onNovoTipo,
 }) => {
@@ -59,7 +61,10 @@ const TiposManutencaoView: FC<TiposManutencaoViewModel> = ({
             Escolha a empresa para ver e gerenciar os tipos de manutenção.
           </div>
         ) : (
-          <TiposManutencaoLista itens={itens} isLoading={isLoading} onAlternarTipo={onAlternarTipo} />
+          <>
+            <TiposManutencaoLista itens={itens} isLoading={isLoading} onAlternarTipo={onAlternarTipo} />
+            {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
+          </>
         )}
       </div>
     </section>

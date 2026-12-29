@@ -3,11 +3,11 @@
  */
 import { tv } from "tailwind-variants";
 
-// Rodapé de tabela: resumo e "Por página" à esquerda, navegação numerada à direita.
+// Rodapé de tabela: resumo à esquerda; "Por página" e a navegação numerada à direita.
 const paginationVariants = tv({
   slots: {
     root: "flex flex-wrap items-center justify-between gap-4 text-sm text-muted",
-    summary: "flex flex-wrap items-center gap-4",
+    summary: "flex flex-1 flex-wrap items-center justify-between gap-4",
     summaryStrong: "font-medium text-text tabular-nums",
     pageSize: "flex items-center gap-2",
     pageSizeSelect: "w-20",

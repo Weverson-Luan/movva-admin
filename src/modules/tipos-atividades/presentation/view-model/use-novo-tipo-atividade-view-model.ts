@@ -4,6 +4,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type Control, useForm, useWatch } from "react-hook-form";
 import { useNavigate } from "react-router";
+import { podeContarComoDirecao } from "@/modules/tipos-atividades/domain/rules/pode-contar-como-direcao";
 import { useCriarTipoAtividade } from "@/modules/tipos-atividades/presentation/hooks/use-criar-tipo-atividade";
 import {
   type NovoTipoAtividadeFormData,
@@ -34,6 +35,8 @@ type NovoTipoAtividadeViewModel = {
   categorias: OpcaoCategoria[];
   /** Identificador que será gravado (vem do nome); null enquanto o nome está vazio. */
   identificador: string | null;
+  /** A opção "Conta como direção" só existe para trabalho. */
+  isDirecaoVisivel: boolean;
   isSubmitting: boolean;
   onCancelar: () => void;
   onSubmit: () => void;
@@ -48,7 +51,7 @@ const useNovoTipoAtividadeViewModel = (): NovoTipoAtividadeViewModel => {
     defaultValues: { nome: "", descricao: "", categoria: "trabalho", contaComoDirecao: false, ordem: "" },
   });
 
-  const nome = useWatch({ control, name: "nome" });
+  const [nome, categoria] = useWatch({ control, name: ["nome", "categoria"] });
   const identificador = gerarSlug(nome);
 
   const onSubmit = handleSubmit((dados) => {
@@ -68,6 +71,7 @@ const useNovoTipoAtividadeViewModel = (): NovoTipoAtividadeViewModel => {
     control,
     categorias: CATEGORIAS,
     identificador: identificador === "" ? null : identificador,
+    isDirecaoVisivel: podeContarComoDirecao(categoria),
     isSubmitting: criarTipoAtividade.isPending,
     onCancelar: () => navigate(ROUTES.tiposAtividades),
     onSubmit: () => void onSubmit(),

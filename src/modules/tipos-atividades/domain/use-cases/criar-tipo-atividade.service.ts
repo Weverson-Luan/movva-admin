@@ -2,6 +2,7 @@
  * IMPORTS
  */
 import type { ITiposAtividadesRepository } from "@/modules/tipos-atividades/domain/repositories/tipos-atividades-repository";
+import { podeContarComoDirecao } from "@/modules/tipos-atividades/domain/rules/pode-contar-como-direcao";
 import { AppError, UnexpectedError } from "@/shared/domain/errors";
 import { gerarSlug } from "@/shared/domain/rules/gerar-slug";
 import type { CategoriaTipoAtividade } from "@/shared/interfaces/http/atividades/atividade";
@@ -32,7 +33,8 @@ class CriarTipoAtividadeService {
         nome,
         descricao: descricao === "" ? null : descricao,
         categoria: entrada.categoria,
-        contaComoDirecao: entrada.contaComoDirecao,
+        // A chave pode ter ficado ligada antes de trocar a categoria no formulário.
+        contaComoDirecao: podeContarComoDirecao(entrada.categoria) && entrada.contaComoDirecao,
         ordem: entrada.ordem.trim() === "" ? null : Number(entrada.ordem),
       });
     } catch (error) {

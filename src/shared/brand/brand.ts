@@ -6,7 +6,6 @@
 
 /** Cores da marca: iguais no modo claro e no escuro. */
 type BrandColors = {
-  primary: string;
   primaryText: string;
   danger: string;
   warning: string;
@@ -16,8 +15,10 @@ type BrandColors = {
   radiusLg: number;
 };
 
-/** Cores neutras: mudam com o modo (claro/escuro). */
+/** Cores que mudam com o modo (claro/escuro): a principal da marca e as neutras. */
 type Palette = {
+  /** Precisa contrastar com o fundo do modo: uma marca muito escura some no modo escuro. */
+  primary: string;
   background: string;
   sidebar: string;
   surface: string;

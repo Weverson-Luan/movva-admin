@@ -3,7 +3,8 @@
  */
 import { SituacaoBadge } from "@/modules/motoristas/components/situacao-badge";
 import { Skeleton } from "@/shared/components/ui/skeleton";
-import { COLUNAS, LINHAS_CARREGANDO } from "./constants";
+import { LINHAS_CARREGANDO } from "@/shared/components/ui/skeleton/constants";
+import { COLUNAS } from "./constants";
 import type { MotoristasTableProps } from "./interface";
 import { motoristasTableVariants } from "./motoristas-table.variants";
 

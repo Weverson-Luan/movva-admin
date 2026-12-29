@@ -5,6 +5,7 @@ import type { FC, FormEvent, ReactNode } from "react";
 import type { FornecedorFormViewModel } from "@/modules/fornecedores/presentation/view-model/use-fornecedor-form-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
+import { ConfirmDialog } from "@/shared/components/ui/confirm-dialog";
 import { InputControlled } from "@/shared/components/ui/input/input-controlled";
 import { PageHeader } from "@/shared/components/ui/page-header";
 import { SelectControlled } from "@/shared/components/ui/select/select-controlled";
@@ -34,6 +35,7 @@ const FornecedorFormView: FC<FornecedorFormViewModel> = ({
   isSubmitting,
   onCancelar,
   onSubmit,
+  confirmacao,
 }) => {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -151,6 +153,17 @@ const FornecedorFormView: FC<FornecedorFormViewModel> = ({
           </Button>
         </div>
       </form>
+
+      <ConfirmDialog
+        aberto={confirmacao.aberto}
+        titulo={confirmacao.titulo}
+        descricao={confirmacao.descricao}
+        textoConfirmar={confirmacao.textoConfirmar}
+        textoCancelar="Continuar preenchendo"
+        isConfirmando={isSubmitting}
+        onConfirmar={confirmacao.onConfirmar}
+        onCancelar={confirmacao.onVoltar}
+      />
     </section>
   );
 };

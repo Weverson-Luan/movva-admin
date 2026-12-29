@@ -1,7 +1,7 @@
 /**
  * IMPORTS
  */
-import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import type { FC } from "react";
 import { FornecedoresLista } from "@/modules/fornecedores/components/fornecedores-lista";
 import type { FiltroSituacao } from "@/modules/fornecedores/presentation/view-model/opcoes-fornecedor";
@@ -9,6 +9,7 @@ import type { FornecedoresViewModel } from "@/modules/fornecedores/presentation/
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { Pagination } from "@/shared/components/ui/pagination";
 import { Select } from "@/shared/components/ui/select";
 
 const FornecedoresView: FC<FornecedoresViewModel> = ({
@@ -29,11 +30,7 @@ const FornecedoresView: FC<FornecedoresViewModel> = ({
   isLoading,
   itens,
   textoVazio,
-  resumoPaginacao,
-  podeVoltar,
-  podeAvancar,
-  onPaginaAnterior,
-  onProximaPagina,
+  paginacao,
   onNovoFornecedor,
   onAbrirFornecedor,
   onAlternarFornecedor,
@@ -90,8 +87,6 @@ const FornecedoresView: FC<FornecedoresViewModel> = ({
               />
             </div>
 
-            <p className="text-sm text-muted">{isLoading ? "Carregando…" : resumoPaginacao}</p>
-
             <FornecedoresLista
               itens={itens}
               isLoading={isLoading}
@@ -100,14 +95,7 @@ const FornecedoresView: FC<FornecedoresViewModel> = ({
               onAlternarFornecedor={onAlternarFornecedor}
             />
 
-            <div className="flex justify-end gap-2">
-              <Button appearance="ghost" onClick={onPaginaAnterior} disabled={!podeVoltar} aria-label="Página anterior">
-                <ChevronLeft size={18} aria-hidden />
-              </Button>
-              <Button appearance="ghost" onClick={onProximaPagina} disabled={!podeAvancar} aria-label="Próxima página">
-                <ChevronRight size={18} aria-hidden />
-              </Button>
-            </div>
+            {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
           </>
         )}
       </div>

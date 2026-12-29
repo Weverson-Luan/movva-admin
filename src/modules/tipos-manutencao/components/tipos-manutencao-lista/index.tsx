@@ -2,8 +2,9 @@
  * IMPORTS
  */
 import { Skeleton } from "@/shared/components/ui/skeleton";
+import { LINHAS_CARREGANDO } from "@/shared/components/ui/skeleton/constants";
 import { Switch } from "@/shared/components/ui/switch";
-import { CATEGORIA_LABEL, LINHAS_CARREGANDO } from "./constants";
+import { CATEGORIA_LABEL } from "./constants";
 import type { TiposManutencaoListaProps } from "./interface";
 import { categoriaBadgeVariants, tiposManutencaoListaVariants } from "./tipos-manutencao-lista.variants";
 

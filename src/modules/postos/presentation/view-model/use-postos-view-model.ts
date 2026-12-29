@@ -1,11 +1,12 @@
 /**
  * IMPORTS
  */
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { generatePath, useNavigate } from "react-router";
 import { useDefinirPostoAtivo } from "@/modules/postos/presentation/hooks/use-definir-posto-ativo";
 import { usePostos } from "@/modules/postos/presentation/hooks/use-postos";
 import type { PostoResponse } from "@/shared/interfaces/http/postos/posto";
+import { type PaginacaoDaLista, usePaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 import { SEM_VALOR } from "@/shared/utils/datas";
 
@@ -28,17 +29,11 @@ type PostosViewModel = {
   subtitulo: string;
   isLoading: boolean;
   itens: PostoItem[];
-  resumoPaginacao: string;
-  podeVoltar: boolean;
-  podeAvancar: boolean;
-  onPaginaAnterior: () => void;
-  onProximaPagina: () => void;
+  paginacao: PaginacaoDaLista;
   onNovoPosto: () => void;
   onAbrirPosto: (postoId: string) => void;
   onAlternarPosto: (postoId: string, ativo: boolean) => void;
 };
-
-const POSTOS_POR_PAGINA = 20;
 
 const toPostoItem = (posto: PostoResponse, alterandoId: string | null): PostoItem => ({
   id: posto.id,
@@ -52,28 +47,25 @@ const toPostoItem = (posto: PostoResponse, alterandoId: string | null): PostoIte
 
 const usePostosViewModel = (): PostosViewModel => {
   const navigate = useNavigate();
-  const [pagina, setPagina] = useState(1);
-  const { data, isLoading } = usePostos({ pagina, limite: POSTOS_POR_PAGINA });
+  const paginacao = usePaginacaoDaLista();
+  const { data, isLoading, isPlaceholderData } = usePostos({ pagina: paginacao.pagina, limite: paginacao.limite });
   const definirAtivo = useDefinirPostoAtivo();
   const alterandoId = definirAtivo.isPending ? (definirAtivo.variables?.postoId ?? null) : null;
 
   const itens = useMemo(() => (data?.itens ?? []).map((posto) => toPostoItem(posto, alterandoId)), [data, alterandoId]);
-  const totalPaginas = data?.totalPaginas ?? 0;
-  const total = data?.total ?? 0;
 
   return {
     titulo: "Postos",
     subtitulo: "Valem para todas as empresas.",
     isLoading,
     itens,
-    resumoPaginacao:
-      total === 0
-        ? "Nenhum posto"
-        : `${total} posto${total === 1 ? "" : "s"} · página ${pagina} de ${Math.max(totalPaginas, 1)}`,
-    podeVoltar: pagina > 1,
-    podeAvancar: pagina < totalPaginas,
-    onPaginaAnterior: () => setPagina((atual) => Math.max(1, atual - 1)),
-    onProximaPagina: () => setPagina((atual) => atual + 1),
+    paginacao: {
+      ...paginacao,
+      total: data?.total ?? 0,
+      totalPaginas: data?.totalPaginas ?? 0,
+      nomeDosItens: "postos",
+      isTrocandoPagina: isPlaceholderData,
+    },
     onNovoPosto: () => navigate(ROUTES.novoPosto),
     onAbrirPosto: (postoId) => navigate(generatePath(ROUTES.editarPosto, { id: postoId })),
     onAlternarPosto: (postoId, ativo) => definirAtivo.mutate({ postoId, ativo }),

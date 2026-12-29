@@ -9,10 +9,7 @@ const CATEGORIA_LABEL: Record<CategoriaTipoAtividade, string> = {
   outros: "Outros",
 };
 
-/** Linhas de esqueleto enquanto a lista carrega. */
-const LINHAS_CARREGANDO = 5;
-
 /**
  * EXPORTS
  */
-export { CATEGORIA_LABEL, LINHAS_CARREGANDO };
+export { CATEGORIA_LABEL };
