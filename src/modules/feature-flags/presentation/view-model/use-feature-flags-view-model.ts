@@ -11,8 +11,8 @@ import { useSessionStore } from "@/shared/data/store/session/session-store";
 import type { FeatureFlagDaEmpresaResponse } from "@/shared/interfaces/http/feature-flags/feature-flag-da-empresa";
 import type { PaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
 import { usePaginacaoLocal } from "@/shared/presentation/hooks/use-paginacao-local";
+import { PARAMETRO_EMPRESA } from "@/shared/presentation/routes/parametro-empresa";
 import { ROUTES } from "@/shared/presentation/routes/routes";
-import { PARAMETRO_EMPRESA } from "./parametro-empresa";
 
 /** Opção do seletor de empresa (só para o admin). */
 type OpcaoEmpresa = {

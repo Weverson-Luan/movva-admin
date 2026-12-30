@@ -3,16 +3,16 @@
  */
 import { useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
-import { filtrarMotoristas } from "@/modules/feature-flags/domain/rules/filtrar-motoristas";
 import { nomeDaFeatureFlag } from "@/modules/feature-flags/domain/rules/nome-da-feature-flag";
 import { useDefinirFeatureFlagDoMotorista } from "@/modules/feature-flags/presentation/hooks/use-definir-feature-flag-do-motorista";
 import { useMotoristasDaFeatureFlag } from "@/modules/feature-flags/presentation/hooks/use-motoristas-da-feature-flag";
 import { useSessionStore } from "@/shared/data/store/session/session-store";
+import { filtrarMotoristas } from "@/shared/domain/rules/filtrar-motoristas";
 import type { PaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
 import { usePaginacaoLocal } from "@/shared/presentation/hooks/use-paginacao-local";
+import { PARAMETRO_EMPRESA } from "@/shared/presentation/routes/parametro-empresa";
 import { SEM_VALOR } from "@/shared/utils/datas";
 import { showSuccessToast } from "@/shared/utils/toast";
-import { PARAMETRO_EMPRESA } from "./parametro-empresa";
 
 /** De onde vem o valor do motorista: da empresa, ou próprio (ligado ou desligado). */
 type EscolhaDoMotorista = "empresa" | "ligado" | "desligado";

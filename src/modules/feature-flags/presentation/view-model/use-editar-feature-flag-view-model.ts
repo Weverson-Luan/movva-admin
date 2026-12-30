@@ -13,9 +13,9 @@ import {
   editarFeatureFlagSchema,
 } from "@/modules/feature-flags/presentation/schemas/feature-flag.schema";
 import { useSessionStore } from "@/shared/data/store/session/session-store";
+import { PARAMETRO_EMPRESA } from "@/shared/presentation/routes/parametro-empresa";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 import { showSuccessToast } from "@/shared/utils/toast";
-import { PARAMETRO_EMPRESA } from "./parametro-empresa";
 
 type EditarFeatureFlagViewModel = {
   titulo: string;

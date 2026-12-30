@@ -6,7 +6,6 @@ import { useMemo, useState } from "react";
 import { type Control, useForm, useWatch } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router";
 import { useEmpresasAtivas } from "@/modules/empresas/presentation/hooks/use-empresas-ativas";
-import { filtrarMotoristas } from "@/modules/feature-flags/domain/rules/filtrar-motoristas";
 import { formatarChave } from "@/modules/feature-flags/domain/rules/formatar-chave";
 import { nomeDaFeatureFlag } from "@/modules/feature-flags/domain/rules/nome-da-feature-flag";
 import { useCriarFeatureFlagDaEmpresa } from "@/modules/feature-flags/presentation/hooks/use-criar-feature-flag-da-empresa";
@@ -17,12 +16,13 @@ import {
 import type { OpcaoEmpresa } from "@/modules/feature-flags/presentation/view-model/use-feature-flags-view-model";
 import { useMotoristasAtivos } from "@/modules/motoristas/presentation/hooks/use-motoristas-ativos";
 import { useSessionStore } from "@/shared/data/store/session/session-store";
+import { filtrarMotoristas } from "@/shared/domain/rules/filtrar-motoristas";
 import type { PaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
 import { usePaginacaoLocal } from "@/shared/presentation/hooks/use-paginacao-local";
+import { PARAMETRO_EMPRESA } from "@/shared/presentation/routes/parametro-empresa";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 import { SEM_VALOR } from "@/shared/utils/datas";
 import { showSuccessToast } from "@/shared/utils/toast";
-import { PARAMETRO_EMPRESA } from "./parametro-empresa";
 
 /** Linha da escolha de motoristas, já pronta para exibir. */
 type MotoristaSelecionavelItem = {

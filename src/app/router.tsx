@@ -9,6 +9,7 @@ import AdminLayout from "./layouts/admin-layout";
 import CombustiveisRoute from "./routes/combustiveis";
 import DashboardRoute from "./routes/dashboard";
 import DetalheMotoristaRoute from "./routes/detalhe-motorista";
+import DetalheNotificacaoRoute from "./routes/detalhe-notificacao";
 import DetalheViagemRoute from "./routes/detalhe-viagem";
 import EditarFornecedorRoute from "./routes/editar-fornecedor";
 import EditarFuncionalidadeRoute from "./routes/editar-funcionalidade";
@@ -20,8 +21,10 @@ import FuncionalidadesRoute from "./routes/funcionalidades";
 import LoginRoute from "./routes/login";
 import MotoristasRoute from "./routes/motoristas";
 import MotoristasDaFuncionalidadeRoute from "./routes/motoristas-da-funcionalidade";
+import NotificacoesRoute from "./routes/notificacoes";
 import NovaFormaPagamentoRoute from "./routes/nova-forma-pagamento";
 import NovaFuncionalidadeRoute from "./routes/nova-funcionalidade";
+import NovaNotificacaoRoute from "./routes/nova-notificacao";
 import NovaViagemRoute from "./routes/nova-viagem";
 import NovoCombustivelRoute from "./routes/novo-combustivel";
 import NovoFornecedorRoute from "./routes/novo-fornecedor";
@@ -71,6 +74,9 @@ const router = createBrowserRouter([
           { path: ROUTES.novaFuncionalidade, element: <NovaFuncionalidadeRoute /> },
           { path: ROUTES.editarFuncionalidade, element: <EditarFuncionalidadeRoute /> },
           { path: ROUTES.motoristasDaFuncionalidade, element: <MotoristasDaFuncionalidadeRoute /> },
+          { path: ROUTES.notificacoes, element: <NotificacoesRoute /> },
+          { path: ROUTES.novaNotificacao, element: <NovaNotificacaoRoute /> },
+          { path: ROUTES.detalheNotificacao, element: <DetalheNotificacaoRoute /> },
         ],
       },
     ],

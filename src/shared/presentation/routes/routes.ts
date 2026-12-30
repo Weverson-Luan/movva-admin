@@ -1,7 +1,7 @@
 /**
  * IMPORTS
  */
-import { LayoutDashboard, type LucideIcon, Route, Settings, Users } from "lucide-react";
+import { Bell, LayoutDashboard, type LucideIcon, Route, Settings, Users } from "lucide-react";
 
 // Fonte única dos caminhos. Nada de "/..." escrito à mão fora daqui.
 const ROUTES = {
@@ -40,6 +40,11 @@ const ROUTES = {
   editarFuncionalidade: "/funcionalidades/:id",
   /** Quem usa a funcionalidade. Use com `generatePath(ROUTES.motoristasDaFuncionalidade, { id })`. */
   motoristasDaFuncionalidade: "/funcionalidades/:id/motoristas",
+  /** O que foi enviado aos motoristas no app. */
+  notificacoes: "/notificacoes",
+  novaNotificacao: "/notificacoes/nova",
+  /** Use com `generatePath(ROUTES.detalheNotificacao, { id })`. */
+  detalheNotificacao: "/notificacoes/:id",
 } as const;
 
 /** Página dentro de um grupo do menu (ex.: Tipos de atividade, em Configurações). */
@@ -62,6 +67,7 @@ const MENU_ITEMS: MenuItem[] = [
   { label: "Dashboard", path: ROUTES.dashboard, icon: LayoutDashboard },
   { label: "Motoristas", path: ROUTES.motoristas, icon: Users },
   { label: "Viagens", path: ROUTES.viagens, icon: Route },
+  { label: "Notificações", path: ROUTES.notificacoes, icon: Bell },
   {
     label: "Configurações",
     icon: Settings,
