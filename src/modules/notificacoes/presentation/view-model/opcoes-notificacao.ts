@@ -47,6 +47,9 @@ const situacaoDaNotificacao = ({
   return lida ? "lida" : "nao-lida";
 };
 
+/** 1 → "1 motorista"; 3 → "3 motoristas". */
+const contarMotoristas = (total: number) => `${total} motorista${total === 1 ? "" : "s"}`;
+
 const megabytes = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 const BYTES_POR_KB = 1024;
 const BYTES_POR_MB = BYTES_POR_KB * 1024;
@@ -69,6 +72,7 @@ export type { OpcaoSelecao, SituacaoNotificacao };
 export {
   ASSUNTO_LABEL,
   ASSUNTOS,
+  contarMotoristas,
   DESTINATARIOS,
   formatarTamanho,
   formatarTempoDeMidia,

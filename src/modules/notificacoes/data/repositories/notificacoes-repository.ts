@@ -7,9 +7,11 @@ import type { ApiResponse, PaginaResponse } from "@/shared/interfaces/http/api-r
 import type {
   EnviarNotificacaoRequest,
   ListarNotificacoesRequest,
+  MotoristasForaDoEnvioResponse,
   NotificacaoDaEmpresaResponse,
   NotificacaoDetalhadaResponse,
   NotificacaoEnviadaResponse,
+  ReenviarNotificacaoRequest,
 } from "@/shared/interfaces/http/notificacoes/notificacao";
 
 /**
@@ -40,6 +42,21 @@ class NotificacoesRepository implements INotificacoesRepository {
     const { data } = await this.http.post<ApiResponse<NotificacaoEnviadaResponse>>("/notificacoes", formulario, {
       timeout: TEMPO_DO_ENVIO_MS,
     });
+    return data.data;
+  }
+
+  async listarMotoristasForaDoEnvio(notificacaoId: string): Promise<MotoristasForaDoEnvioResponse> {
+    const { data } = await this.http.get<ApiResponse<MotoristasForaDoEnvioResponse>>(
+      `/notificacoes/${notificacaoId}/motoristas-fora-do-envio`,
+    );
+    return data.data;
+  }
+
+  async reenviar(notificacaoId: string, dados: ReenviarNotificacaoRequest): Promise<NotificacaoEnviadaResponse> {
+    const { data } = await this.http.post<ApiResponse<NotificacaoEnviadaResponse>>(
+      `/notificacoes/${notificacaoId}/reenvio`,
+      dados,
+    );
     return data.data;
   }
 }

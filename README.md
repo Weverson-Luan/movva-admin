@@ -114,6 +114,9 @@ então o F5 sempre busca de novo. Ícone e cor por ação em `components/operati
 - `/notificacoes/:id`: abre ao clicar na linha (`GET /notificacoes/:id`). Mostra a mensagem inteira, a leitura, a
   ciência e os anexos, com foto (amplia em modal), vídeo e áudio na própria página; o PDF abre em outra aba. Se a ciência
   foi confirmada, mostra também a foto do reconhecimento facial (`fotoCienciaUrl`, que só vem no detalhe). Não marca como lida.
+- Reenvio, no detalhe (**Quem não recebeu**): lista os motoristas ativos sem aquela notificação (cadastrados depois,
+  não escolhidos ou afastados no envio) e manda a mesma, com os mesmos anexos, aos marcados
+  (`GET /notificacoes/:id/motoristas-fora-do-envio` e `POST /notificacoes/:id/reenvio`). Quem recebeu e não leu não entra.
 - `/notificacoes/nova`: título, assunto, mensagem, ciência com reconhecimento facial e até 5 anexos de 25 MB
   (foto, vídeo, áudio ou PDF), para todos os motoristas ativos ou os escolhidos. Vai tudo numa chamada só
   (`POST /notificacoes`, multipart): ou todos recebem com os anexos, ou ninguém recebe.

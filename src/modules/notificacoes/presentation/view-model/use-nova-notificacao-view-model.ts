@@ -17,6 +17,7 @@ import {
 } from "@/modules/notificacoes/presentation/schemas/nova-notificacao.schema";
 import {
   ASSUNTOS,
+  contarMotoristas,
   DESTINATARIOS,
   type OpcaoSelecao,
 } from "@/modules/notificacoes/presentation/view-model/opcoes-notificacao";
@@ -75,8 +76,6 @@ type NovaNotificacaoViewModel = {
   onCancelar: () => void;
   onSubmit: () => void;
 };
-
-const contarMotoristas = (total: number) => `${total} motorista${total === 1 ? "" : "s"}`;
 
 const toTextoVazio = (empresaId: string, busca: string) => {
   if (!empresaId) return "Escolha a empresa para ver os motoristas.";

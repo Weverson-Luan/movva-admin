@@ -65,6 +65,23 @@ type EnviarNotificacaoRequest = {
   arquivos: File[];
 };
 
+/** Motorista ativo que não tem a notificação (contrato `MotoristaForaDoEnvio`). */
+type MotoristaForaDoEnvioResponse = {
+  motoristaId: string;
+  nome: string;
+  matricula: string | null;
+};
+
+/** GET /notificacoes/:id/motoristas-fora-do-envio: todos de uma vez, sem paginação. */
+type MotoristasForaDoEnvioResponse = {
+  itens: MotoristaForaDoEnvioResponse[];
+};
+
+/** Corpo de POST /notificacoes/:id/reenvio: texto e anexos são os da original. */
+type ReenviarNotificacaoRequest = {
+  motoristaIds: string[];
+};
+
 type NotificacaoEnviadaResponse = {
   totalMotoristas: number;
 };
@@ -75,10 +92,13 @@ type NotificacaoEnviadaResponse = {
 export type {
   EnviarNotificacaoRequest,
   ListarNotificacoesRequest,
+  MotoristaForaDoEnvioResponse,
+  MotoristasForaDoEnvioResponse,
   NotificacaoAnexoResponse,
   NotificacaoDaEmpresaResponse,
   NotificacaoDetalhadaResponse,
   NotificacaoEnviadaResponse,
+  ReenviarNotificacaoRequest,
   TipoAnexoNotificacao,
   TipoNotificacao,
 };

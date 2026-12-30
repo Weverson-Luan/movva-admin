@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import type { FC } from "react";
 import { AnexosDaNotificacao } from "@/modules/notificacoes/components/anexos-da-notificacao";
 import { FotoDaCiencia } from "@/modules/notificacoes/components/foto-da-ciencia";
+import { ReenvioDaNotificacao } from "@/modules/notificacoes/components/reenvio-da-notificacao";
 import { SituacaoBadge } from "@/modules/notificacoes/components/situacao-badge";
 import type { DetalheNotificacaoViewModel } from "@/modules/notificacoes/presentation/view-model/use-detalhe-notificacao-view-model";
 import { Button } from "@/shared/components/ui/button";
@@ -19,6 +20,7 @@ const DetalheNotificacaoView: FC<DetalheNotificacaoViewModel> = ({
   isLoading,
   isNaoEncontrada,
   notificacao,
+  reenvio,
   onVoltar,
 }) => {
   return (
@@ -62,6 +64,8 @@ const DetalheNotificacaoView: FC<DetalheNotificacaoViewModel> = ({
               <CardHeader title="Anexos" description="Na ordem em que o motorista vê no app." />
               <AnexosDaNotificacao anexos={notificacao.anexos} />
             </Card>
+
+            <ReenvioDaNotificacao {...reenvio} />
           </>
         ) : null}
       </div>

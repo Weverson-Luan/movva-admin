@@ -11,6 +11,10 @@ import {
   situacaoDaNotificacao,
   TIPO_ANEXO_LABEL,
 } from "@/modules/notificacoes/presentation/view-model/opcoes-notificacao";
+import {
+  type ReenvioViewModel,
+  useReenvioViewModel,
+} from "@/modules/notificacoes/presentation/view-model/use-reenvio-view-model";
 import type {
   NotificacaoAnexoResponse,
   NotificacaoDaEmpresaResponse,
@@ -53,6 +57,7 @@ type DetalheNotificacaoViewModel = {
     /** null = ciência não exigida ou ainda pendente. */
     fotoDaCiencia: FotoDaCienciaItem | null;
   } | null;
+  reenvio: ReenvioViewModel;
   onVoltar: () => void;
 };
 
@@ -98,6 +103,7 @@ const useDetalheNotificacaoViewModel = (): DetalheNotificacaoViewModel => {
   // A empresa que o admin escolheu na lista vem na URL e volta com ele.
   const [searchParams] = useSearchParams();
   const { data: notificacao, isLoading, isError } = useNotificacao(notificacaoId);
+  const reenvio = useReenvioViewModel(notificacaoId, notificacao?.titulo ?? null);
 
   return {
     titulo: "Detalhe da notificação",
@@ -114,6 +120,7 @@ const useDetalheNotificacaoViewModel = (): DetalheNotificacaoViewModel => {
           fotoDaCiencia: toFotoDaCiencia(notificacao),
         }
       : null,
+    reenvio,
     onVoltar: () => navigate({ pathname: ROUTES.notificacoes, search: searchParams.toString() }),
   };
 };
