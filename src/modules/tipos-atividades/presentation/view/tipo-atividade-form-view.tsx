@@ -2,22 +2,25 @@
  * IMPORTS
  */
 import type { FC, FormEvent } from "react";
-import type { NovoTipoAtividadeViewModel } from "@/modules/tipos-atividades/presentation/view-model/use-novo-tipo-atividade-view-model";
+import type { TipoAtividadeFormViewModel } from "@/modules/tipos-atividades/presentation/view-model/use-tipo-atividade-form-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
 import { InputControlled } from "@/shared/components/ui/input/input-controlled";
 import { PageHeader } from "@/shared/components/ui/page-header";
 import { SelectControlled } from "@/shared/components/ui/select/select-controlled";
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import { SwitchControlled } from "@/shared/components/ui/switch/switch-controlled";
 
-const NovoTipoAtividadeView: FC<NovoTipoAtividadeViewModel> = ({
+const TipoAtividadeFormView: FC<TipoAtividadeFormViewModel> = ({
   titulo,
   subtitulo,
   aviso,
+  textoSalvar,
   control,
   categorias,
   identificador,
   isDirecaoVisivel,
+  isCarregando,
   isSubmitting,
   onCancelar,
   onSubmit,
@@ -26,6 +29,17 @@ const NovoTipoAtividadeView: FC<NovoTipoAtividadeViewModel> = ({
     event.preventDefault();
     onSubmit();
   };
+
+  if (isCarregando) {
+    return (
+      <section>
+        <PageHeader title={titulo} subtitle={subtitulo} />
+        <div className="p-8">
+          <Skeleton className="h-64 w-full rounded-brand-lg" />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section>
@@ -72,7 +86,7 @@ const NovoTipoAtividadeView: FC<NovoTipoAtividadeViewModel> = ({
             Cancelar
           </Button>
           <Button type="submit" isLoading={isSubmitting}>
-            Criar tipo de atividade
+            {textoSalvar}
           </Button>
         </div>
       </form>
@@ -83,4 +97,4 @@ const NovoTipoAtividadeView: FC<NovoTipoAtividadeViewModel> = ({
 /**
  * EXPORTS
  */
-export default NovoTipoAtividadeView;
+export default TipoAtividadeFormView;

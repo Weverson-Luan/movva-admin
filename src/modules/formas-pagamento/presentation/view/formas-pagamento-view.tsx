@@ -7,6 +7,7 @@ import { FormasPagamentoLista } from "@/modules/formas-pagamento/components/form
 import type { FormasPagamentoViewModel } from "@/modules/formas-pagamento/presentation/view-model/use-formas-pagamento-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { Pagination } from "@/shared/components/ui/pagination";
 import { Select } from "@/shared/components/ui/select";
 
 const FormasPagamentoView: FC<FormasPagamentoViewModel> = ({
@@ -21,6 +22,7 @@ const FormasPagamentoView: FC<FormasPagamentoViewModel> = ({
   isAguardandoEmpresa,
   isLoading,
   itens,
+  paginacao,
   onAlternarForma,
   onNovaForma,
 }) => {
@@ -59,7 +61,10 @@ const FormasPagamentoView: FC<FormasPagamentoViewModel> = ({
             Escolha a empresa para ver e gerenciar as formas de pagamento.
           </div>
         ) : (
-          <FormasPagamentoLista itens={itens} isLoading={isLoading} onAlternarForma={onAlternarForma} />
+          <>
+            <FormasPagamentoLista itens={itens} isLoading={isLoading} onAlternarForma={onAlternarForma} />
+            {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
+          </>
         )}
       </div>
     </section>

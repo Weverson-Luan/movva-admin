@@ -13,15 +13,21 @@ type CriarTipoAtividadeRequest = {
   ordem?: number | null;
 };
 
-/** Tipo de atividade criado (contrato `TipoAtividade`); só os campos que o painel usa. */
-type TipoAtividadeCriadoResponse = {
+/** Corpo de PATCH /tipos-atividades/:id (contrato `EditarTipoAtividadeEntrada`). O `slug` não muda. */
+type EditarTipoAtividadeRequest = Omit<CriarTipoAtividadeRequest, "slug">;
+
+/** Tipo de atividade completo (contrato `TipoAtividade`); só os campos que o painel usa. */
+type TipoAtividadeDetalheResponse = {
   id: string;
   slug: string;
   nome: string;
+  descricao: string | null;
   categoria: CategoriaTipoAtividade;
+  contaComoDirecao: boolean;
+  ordem: number | null;
 };
 
 /**
  * EXPORTS
  */
-export type { CriarTipoAtividadeRequest, TipoAtividadeCriadoResponse };
+export type { CriarTipoAtividadeRequest, EditarTipoAtividadeRequest, TipoAtividadeDetalheResponse };

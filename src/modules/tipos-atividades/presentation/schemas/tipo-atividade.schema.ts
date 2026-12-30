@@ -4,9 +4,9 @@
 import { z } from "zod";
 import { gerarSlug } from "@/shared/domain/rules/gerar-slug";
 
-// Mesmas regras do backend (CriarTipoAtividadeEntrada). O identificador sai do nome, então o
+// Mesmas regras do backend (CriarTipoAtividadeEntrada e EditarTipoAtividadeEntrada). O identificador sai do nome, então o
 // nome precisa ter ao menos 3 letras/números aproveitáveis, começando com letra.
-const novoTipoAtividadeSchema = z.object({
+const tipoAtividadeSchema = z.object({
   nome: z
     .string()
     .trim()
@@ -19,10 +19,10 @@ const novoTipoAtividadeSchema = z.object({
   ordem: z.union([z.literal(""), z.string().regex(/^\d{1,4}$/, "Use um número inteiro (0 ou mais).")]),
 });
 
-type NovoTipoAtividadeFormData = z.infer<typeof novoTipoAtividadeSchema>;
+type TipoAtividadeFormData = z.infer<typeof tipoAtividadeSchema>;
 
 /**
  * EXPORTS
  */
-export type { NovoTipoAtividadeFormData };
-export { novoTipoAtividadeSchema };
+export type { TipoAtividadeFormData };
+export { tipoAtividadeSchema };

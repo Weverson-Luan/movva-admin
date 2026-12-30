@@ -6,8 +6,9 @@ import type { ITiposAtividadesRepository } from "@/modules/tipos-atividades/doma
 import type { ApiResponse } from "@/shared/interfaces/http/api-response";
 import type {
   CriarTipoAtividadeRequest,
-  TipoAtividadeCriadoResponse,
-} from "@/shared/interfaces/http/tipos-atividades/criar-tipo-atividade";
+  EditarTipoAtividadeRequest,
+  TipoAtividadeDetalheResponse,
+} from "@/shared/interfaces/http/tipos-atividades/tipo-atividade";
 import type {
   DefinirTipoAtividadeDaEmpresaRequest,
   ListarTiposAtividadesDaEmpresaRequest,
@@ -35,8 +36,23 @@ class TiposAtividadesRepository implements ITiposAtividadesRepository {
     return data.data;
   }
 
-  async criar(dados: CriarTipoAtividadeRequest): Promise<TipoAtividadeCriadoResponse> {
-    const { data } = await this.http.post<ApiResponse<TipoAtividadeCriadoResponse>>("/tipos-atividades", dados);
+  async criar(dados: CriarTipoAtividadeRequest): Promise<TipoAtividadeDetalheResponse> {
+    const { data } = await this.http.post<ApiResponse<TipoAtividadeDetalheResponse>>("/tipos-atividades", dados);
+    return data.data;
+  }
+
+  async buscarPorId(tipoAtividadeId: string): Promise<TipoAtividadeDetalheResponse> {
+    const { data } = await this.http.get<ApiResponse<TipoAtividadeDetalheResponse>>(
+      `/tipos-atividades/${tipoAtividadeId}`,
+    );
+    return data.data;
+  }
+
+  async editar(tipoAtividadeId: string, dados: EditarTipoAtividadeRequest): Promise<TipoAtividadeDetalheResponse> {
+    const { data } = await this.http.patch<ApiResponse<TipoAtividadeDetalheResponse>>(
+      `/tipos-atividades/${tipoAtividadeId}`,
+      dados,
+    );
     return data.data;
   }
 }

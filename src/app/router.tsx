@@ -11,6 +11,7 @@ import DashboardRoute from "./routes/dashboard";
 import DetalheMotoristaRoute from "./routes/detalhe-motorista";
 import EditarFornecedorRoute from "./routes/editar-fornecedor";
 import EditarPostoRoute from "./routes/editar-posto";
+import EditarTipoAtividadeRoute from "./routes/editar-tipo-atividade";
 import FormasPagamentoRoute from "./routes/formas-pagamento";
 import FornecedoresRoute from "./routes/fornecedores";
 import LoginRoute from "./routes/login";
@@ -43,6 +44,7 @@ const router = createBrowserRouter([
           { path: ROUTES.detalheMotorista, element: <DetalheMotoristaRoute /> },
           { path: ROUTES.tiposAtividades, element: <TiposAtividadesRoute /> },
           { path: ROUTES.novoTipoAtividade, element: <NovoTipoAtividadeRoute /> },
+          { path: ROUTES.editarTipoAtividade, element: <EditarTipoAtividadeRoute /> },
           { path: ROUTES.postos, element: <PostosRoute /> },
           { path: ROUTES.novoPosto, element: <NovoPostoRoute /> },
           { path: ROUTES.editarPosto, element: <EditarPostoRoute /> },

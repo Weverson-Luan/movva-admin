@@ -13,6 +13,8 @@ const ROUTES = {
   detalheMotorista: "/motoristas/:id",
   tiposAtividades: "/tipos-atividades",
   novoTipoAtividade: "/tipos-atividades/novo",
+  /** Use com `generatePath(ROUTES.editarTipoAtividade, { id })`. */
+  editarTipoAtividade: "/tipos-atividades/:id",
   postos: "/postos",
   novoPosto: "/postos/novo",
   /** Use com `generatePath(ROUTES.editarPosto, { id })`. */

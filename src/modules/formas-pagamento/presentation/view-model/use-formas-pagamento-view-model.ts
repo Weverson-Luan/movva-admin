@@ -8,6 +8,8 @@ import { useDefinirFormaPagamentoDaEmpresa } from "@/modules/formas-pagamento/pr
 import { useFormasPagamentoDaEmpresa } from "@/modules/formas-pagamento/presentation/hooks/use-formas-pagamento-da-empresa";
 import { useSessionStore } from "@/shared/data/store/session/session-store";
 import type { FormaPagamento } from "@/shared/interfaces/http/formas-pagamento/forma-pagamento-da-empresa";
+import type { PaginacaoDaLista } from "@/shared/presentation/hooks/use-paginacao-da-lista";
+import { usePaginacaoLocal } from "@/shared/presentation/hooks/use-paginacao-local";
 import { ROUTES } from "@/shared/presentation/routes/routes";
 
 /** Opção do seletor de empresa (só para o admin). */
@@ -41,7 +43,9 @@ type FormasPagamentoViewModel = {
   /** Admin ainda sem empresa escolhida: nada a listar. */
   isAguardandoEmpresa: boolean;
   isLoading: boolean;
+  /** Só os da página atual. */
   itens: FormaPagamentoItem[];
+  paginacao: PaginacaoDaLista;
   onAlternarForma: (forma: FormaPagamento, ativo: boolean) => void;
   onNovaForma: () => void;
 };
@@ -71,7 +75,7 @@ const useFormasPagamentoViewModel = (): FormasPagamentoViewModel => {
     [empresasAtivas.data],
   );
 
-  const itens = useMemo<FormaPagamentoItem[]>(
+  const todosOsItens = useMemo<FormaPagamentoItem[]>(
     () =>
       (formasPagamento.data ?? []).map((forma) => ({
         forma: forma.forma,
@@ -84,6 +88,8 @@ const useFormasPagamentoViewModel = (): FormasPagamentoViewModel => {
   );
 
   const nomeDaEmpresaSelecionada = empresas.find((empresa) => empresa.value === empresaSelecionada)?.label;
+
+  const { itens, paginacao } = usePaginacaoLocal(todosOsItens, "formas de pagamento");
 
   return {
     titulo: "Formas pagamento",
@@ -100,6 +106,7 @@ const useFormasPagamentoViewModel = (): FormasPagamentoViewModel => {
     isAguardandoEmpresa,
     isLoading: !isAguardandoEmpresa && formasPagamento.isLoading,
     itens,
+    paginacao,
     onAlternarForma: (forma, ativo) => definirForma.mutate({ forma, ativo, empresaId }),
     // O admin leva a empresa já escolhida para o formulário.
     onNovaForma: () =>

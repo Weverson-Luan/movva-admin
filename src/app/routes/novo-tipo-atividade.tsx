@@ -1,11 +1,11 @@
 /**
  * IMPORTS
  */
-import NovoTipoAtividadeView from "@/modules/tipos-atividades/presentation/view/novo-tipo-atividade-view";
-import { useNovoTipoAtividadeViewModel } from "@/modules/tipos-atividades/presentation/view-model/use-novo-tipo-atividade-view-model";
+import TipoAtividadeFormView from "@/modules/tipos-atividades/presentation/view/tipo-atividade-form-view";
+import { useTipoAtividadeFormViewModel } from "@/modules/tipos-atividades/presentation/view-model/use-tipo-atividade-form-view-model";
 
 const NovoTipoAtividadeRoute = () => {
-  return <NovoTipoAtividadeView {...useNovoTipoAtividadeViewModel()} />;
+  return <TipoAtividadeFormView {...useTipoAtividadeFormViewModel()} />;
 };
 
 /**

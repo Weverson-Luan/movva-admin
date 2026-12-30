@@ -4,8 +4,9 @@
 
 import type {
   CriarTipoAtividadeRequest,
-  TipoAtividadeCriadoResponse,
-} from "@/shared/interfaces/http/tipos-atividades/criar-tipo-atividade";
+  EditarTipoAtividadeRequest,
+  TipoAtividadeDetalheResponse,
+} from "@/shared/interfaces/http/tipos-atividades/tipo-atividade";
 import type {
   DefinirTipoAtividadeDaEmpresaRequest,
   ListarTiposAtividadesDaEmpresaRequest,
@@ -21,7 +22,10 @@ interface ITiposAtividadesRepository {
     dados: DefinirTipoAtividadeDaEmpresaRequest,
   ): Promise<TipoAtividadeDaEmpresaResponse>;
   /** Cria um tipo de atividade para todas as empresas. */
-  criar(dados: CriarTipoAtividadeRequest): Promise<TipoAtividadeCriadoResponse>;
+  criar(dados: CriarTipoAtividadeRequest): Promise<TipoAtividadeDetalheResponse>;
+  buscarPorId(tipoAtividadeId: string): Promise<TipoAtividadeDetalheResponse>;
+  /** Edita o tipo para todas as empresas. */
+  editar(tipoAtividadeId: string, dados: EditarTipoAtividadeRequest): Promise<TipoAtividadeDetalheResponse>;
 }
 
 /**

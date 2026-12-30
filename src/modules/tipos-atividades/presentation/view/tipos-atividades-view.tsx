@@ -23,6 +23,7 @@ const TiposAtividadesView: FC<TiposAtividadesViewModel> = ({
   isLoading,
   itens,
   paginacao,
+  onAbrirTipo,
   onAlternarTipo,
   onNovoTipo,
 }) => {
@@ -62,7 +63,12 @@ const TiposAtividadesView: FC<TiposAtividadesViewModel> = ({
           </div>
         ) : (
           <>
-            <TiposAtividadesLista itens={itens} isLoading={isLoading} onAlternarTipo={onAlternarTipo} />
+            <TiposAtividadesLista
+              itens={itens}
+              isLoading={isLoading}
+              onAbrirTipo={onAbrirTipo}
+              onAlternarTipo={onAlternarTipo}
+            />
             {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
           </>
         )}

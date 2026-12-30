@@ -2,7 +2,7 @@
  * IMPORTS
  */
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router";
+import { generatePath, useNavigate } from "react-router";
 import { useEmpresasAtivas } from "@/modules/empresas/presentation/hooks/use-empresas-ativas";
 import { useDefinirTipoAtividadeDaEmpresa } from "@/modules/tipos-atividades/presentation/hooks/use-definir-tipo-atividade-da-empresa";
 import { useTiposAtividadesDaEmpresa } from "@/modules/tipos-atividades/presentation/hooks/use-tipos-atividades-da-empresa";
@@ -23,6 +23,8 @@ type OpcaoEmpresa = {
 type TipoAtividadeItem = {
   id: string;
   nome: string;
+  /** Identificador estável que o app usa (ex.: `aguardando_carga`). */
+  slug: string;
   descricao: string | null;
   categoria: CategoriaTipoAtividade;
   /** O motorista da empresa pode marcar. */
@@ -49,6 +51,7 @@ type TiposAtividadesViewModel = {
   /** Só os da página atual. */
   itens: TipoAtividadeItem[];
   paginacao: PaginacaoDaLista;
+  onAbrirTipo: (tipoAtividadeId: string) => void;
   onAlternarTipo: (tipoAtividadeId: string, ativo: boolean) => void;
   /** Cria um tipo novo (vale para todas as empresas). */
   onNovoTipo: () => void;
@@ -57,6 +60,7 @@ type TiposAtividadesViewModel = {
 const toTipoAtividadeItem = (tipo: TipoAtividadeDaEmpresaResponse, alterandoId: string | null): TipoAtividadeItem => ({
   id: tipo.id,
   nome: tipo.nome,
+  slug: tipo.slug,
   descricao: tipo.descricao,
   categoria: tipo.categoria,
   isAtivoNaEmpresa: tipo.ativoNaEmpresa,
@@ -114,6 +118,7 @@ const useTiposAtividadesViewModel = (): TiposAtividadesViewModel => {
     isLoading: !isAguardandoEmpresa && tiposAtividades.isLoading,
     itens,
     paginacao,
+    onAbrirTipo: (tipoAtividadeId) => navigate(generatePath(ROUTES.editarTipoAtividade, { id: tipoAtividadeId })),
     onAlternarTipo: (tipoAtividadeId, ativo) => definirTipo.mutate({ tipoAtividadeId, ativo, empresaId }),
     onNovoTipo: () => navigate(ROUTES.novoTipoAtividade),
   };

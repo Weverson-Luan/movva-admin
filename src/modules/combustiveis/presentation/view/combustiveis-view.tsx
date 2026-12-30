@@ -7,6 +7,7 @@ import { CombustiveisLista } from "@/modules/combustiveis/components/combustivei
 import type { CombustiveisViewModel } from "@/modules/combustiveis/presentation/view-model/use-combustiveis-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { PageHeader } from "@/shared/components/ui/page-header";
+import { Pagination } from "@/shared/components/ui/pagination";
 
 const CombustiveisView: FC<CombustiveisViewModel> = ({
   titulo,
@@ -14,6 +15,7 @@ const CombustiveisView: FC<CombustiveisViewModel> = ({
   ajuda,
   isLoading,
   itens,
+  paginacao,
   onAlternarCombustivel,
   onNovoCombustivel,
 }) => {
@@ -31,6 +33,8 @@ const CombustiveisView: FC<CombustiveisViewModel> = ({
         </div>
 
         <CombustiveisLista itens={itens} isLoading={isLoading} onAlternarCombustivel={onAlternarCombustivel} />
+
+        {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
       </div>
     </section>
   );
