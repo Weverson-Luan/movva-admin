@@ -7,9 +7,13 @@ import { BuscarDetalhesMotoristaService } from "@/modules/motoristas/domain/use-
 import { CadastrarMotoristaService } from "@/modules/motoristas/domain/use-cases/cadastrar-motorista.service";
 import { EditarCadastroMotoristaService } from "@/modules/motoristas/domain/use-cases/editar-cadastro-motorista.service";
 import { ListarMotoristasService } from "@/modules/motoristas/domain/use-cases/listar-motoristas.service";
+import { ListarMotoristasAtivosService } from "@/modules/motoristas/domain/use-cases/listar-motoristas-ativos.service";
 import { apiClient } from "@/shared/data/infra/http/axios";
 
 const makeListarMotoristasServiceFactory = () => new ListarMotoristasService(new MotoristasRepository(apiClient));
+
+const makeListarMotoristasAtivosServiceFactory = () =>
+  new ListarMotoristasAtivosService(new MotoristasRepository(apiClient));
 
 const makeCadastrarMotoristaServiceFactory = () => new CadastrarMotoristaService(new MotoristasRepository(apiClient));
 const makeBuscarDetalhesMotoristaServiceFactory = () =>
@@ -27,5 +31,6 @@ export {
   makeBuscarDetalhesMotoristaServiceFactory,
   makeCadastrarMotoristaServiceFactory,
   makeEditarCadastroMotoristaServiceFactory,
+  makeListarMotoristasAtivosServiceFactory,
   makeListarMotoristasServiceFactory,
 };

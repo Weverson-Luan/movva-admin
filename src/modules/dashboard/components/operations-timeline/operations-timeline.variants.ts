@@ -27,7 +27,7 @@ const timelinePostCardVariants = tv({
     root: "flex flex-col gap-3 rounded-brand-lg border border-border bg-surface p-4",
     header: "flex items-center gap-3",
     avatar:
-      "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/15 text-xs font-semibold text-primary ring-2 ring-primary/30",
+      "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/15 text-xs font-semibold text-primary ring-2 ring-avatar-border",
     avatarImage: "size-full object-cover",
     identity: "flex min-w-0 flex-1 flex-col",
     author: "truncate text-sm font-semibold text-text",

@@ -7,7 +7,7 @@ const motoristaFotoVariants = tv({
   slots: {
     root: "flex flex-col items-center gap-3",
     avatar:
-      "relative flex size-28 items-center justify-center overflow-hidden rounded-full border border-primary/30 bg-primary/15 text-2xl font-semibold text-text",
+      "relative flex size-28 items-center justify-center overflow-hidden rounded-full border border-avatar-border bg-primary/15 text-2xl font-semibold text-text",
     image: "size-full object-cover",
     overlay: "absolute inset-0 flex items-center justify-center bg-background/70 text-text",
     action:

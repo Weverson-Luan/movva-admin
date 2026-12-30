@@ -23,6 +23,7 @@
       "sidebar": "#0B0B16",
       "surface": "#10101C",
       "border": "#1E1E30",
+      "avatarBorder": "#CDCDCD",
       "text": "#F4F4F8",
       "muted": "#8B8BA3"
     },
@@ -32,6 +33,7 @@
       "sidebar": "#FFFFFF",
       "surface": "#FFFFFF",
       "border": "#E2E4EC",
+      "avatarBorder": "#E8954A4D",
       "text": "#14151C",
       "muted": "#666A7D"
     }

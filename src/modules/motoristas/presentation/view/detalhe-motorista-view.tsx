@@ -3,7 +3,6 @@
  */
 import { ArrowLeft } from "lucide-react";
 import type { FC, FormEvent, ReactNode } from "react";
-import { CampoDetalhe } from "@/modules/motoristas/components/campo-detalhe";
 import { HistoricoTabela } from "@/modules/motoristas/components/historico-tabela";
 import { MotoristaFoto } from "@/modules/motoristas/components/motorista-foto";
 import { SituacaoBadge } from "@/modules/motoristas/components/situacao-badge";
@@ -13,6 +12,7 @@ import type {
 } from "@/modules/motoristas/presentation/view-model/use-detalhe-motorista-view-model";
 import type { AvaliacaoDaManutencao } from "@/modules/motoristas/presentation/view-model/use-historico-motorista-view-model";
 import { Button } from "@/shared/components/ui/button";
+import { CampoDetalhe } from "@/shared/components/ui/campo-detalhe";
 import { Card, CardHeader } from "@/shared/components/ui/card";
 import { ConfirmDialog } from "@/shared/components/ui/confirm-dialog";
 import { Input } from "@/shared/components/ui/input";

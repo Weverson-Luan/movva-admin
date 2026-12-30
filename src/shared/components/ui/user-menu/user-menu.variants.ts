@@ -16,7 +16,7 @@ const userMenuVariants = tv({
 
 const userAvatarVariants = tv({
   slots: {
-    root: "group relative flex size-10 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-primary/30 bg-primary/15 text-xs font-semibold text-text focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
+    root: "group relative flex size-10 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-avatar-border bg-primary/15 text-xs font-semibold text-text focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
     image: "size-full object-cover",
     overlay:
       "absolute inset-0 flex items-center justify-center bg-background/70 text-text opacity-0 transition-opacity group-hover:opacity-100",

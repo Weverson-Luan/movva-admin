@@ -16,6 +16,7 @@
   --color-sidebar: var(--brand-sidebar);
   --color-surface: var(--brand-surface);
   --color-border: var(--brand-border);
+  --color-avatar-border: var(--brand-avatar-border);
   --color-text: var(--brand-text);
   --color-muted: var(--brand-muted);
   --color-danger: var(--brand-danger);

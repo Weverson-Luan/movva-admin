@@ -88,6 +88,17 @@ então o F5 sempre busca de novo. Ícone e cor por ação em `components/operati
   sessão, o usuário escolhe entre as ativas. CPF, telefone e CNH aceitam máscara: o service manda
   só os dígitos.
 
+## Viagens
+
+- `/viagens`: lista paginada da empresa (`GET /viagens`), com filtro por andamento. Gestor vê a própria
+  empresa; admin sem empresa escolhe entre as ativas.
+- `/viagens/nova`: motorista, veículo, entregas em ordem e documentos numa página só. A viagem **começa ao
+  salvar** (`POST /viagens`, com as entregas na mesma gravação); os PDFs sobem logo depois, um a um. Um
+  documento que falha não desfaz a viagem: o painel avisa e abre o detalhe para anexar de novo.
+- `/viagens/:id`: dados, entregas, documentos (anexar e excluir) e o cancelamento da viagem.
+- Seções de entregas e documentos seguem as features `delivery` e `tripDocuments` do cliente.
+- O app desenha o trajeto quando há coordenadas em pelo menos dois pontos (saída e entregas).
+
 ## Tipos de atividade
 
 - `/tipos-atividades`: liga e desliga, por empresa, os tipos de atividade que o motorista pode marcar

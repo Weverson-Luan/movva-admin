@@ -9,6 +9,7 @@ import AdminLayout from "./layouts/admin-layout";
 import CombustiveisRoute from "./routes/combustiveis";
 import DashboardRoute from "./routes/dashboard";
 import DetalheMotoristaRoute from "./routes/detalhe-motorista";
+import DetalheViagemRoute from "./routes/detalhe-viagem";
 import EditarFornecedorRoute from "./routes/editar-fornecedor";
 import EditarPostoRoute from "./routes/editar-posto";
 import EditarTipoAtividadeRoute from "./routes/editar-tipo-atividade";
@@ -17,6 +18,7 @@ import FornecedoresRoute from "./routes/fornecedores";
 import LoginRoute from "./routes/login";
 import MotoristasRoute from "./routes/motoristas";
 import NovaFormaPagamentoRoute from "./routes/nova-forma-pagamento";
+import NovaViagemRoute from "./routes/nova-viagem";
 import NovoCombustivelRoute from "./routes/novo-combustivel";
 import NovoFornecedorRoute from "./routes/novo-fornecedor";
 import NovoMotoristaRoute from "./routes/novo-motorista";
@@ -26,6 +28,7 @@ import NovoTipoManutencaoRoute from "./routes/novo-tipo-manutencao";
 import PostosRoute from "./routes/postos";
 import TiposAtividadesRoute from "./routes/tipos-atividades";
 import TiposManutencaoRoute from "./routes/tipos-manutencao";
+import ViagensRoute from "./routes/viagens";
 
 const router = createBrowserRouter([
   {
@@ -42,6 +45,9 @@ const router = createBrowserRouter([
           { path: ROUTES.motoristas, element: <MotoristasRoute /> },
           { path: ROUTES.novoMotorista, element: <NovoMotoristaRoute /> },
           { path: ROUTES.detalheMotorista, element: <DetalheMotoristaRoute /> },
+          { path: ROUTES.viagens, element: <ViagensRoute /> },
+          { path: ROUTES.novaViagem, element: <NovaViagemRoute /> },
+          { path: ROUTES.detalheViagem, element: <DetalheViagemRoute /> },
           { path: ROUTES.tiposAtividades, element: <TiposAtividadesRoute /> },
           { path: ROUTES.novoTipoAtividade, element: <NovoTipoAtividadeRoute /> },
           { path: ROUTES.editarTipoAtividade, element: <EditarTipoAtividadeRoute /> },

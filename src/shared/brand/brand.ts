@@ -23,6 +23,8 @@ type Palette = {
   sidebar: string;
   surface: string;
   border: string;
+  /** Contorno da foto (ou das iniciais) de uma pessoa. */
+  avatarBorder: string;
   text: string;
   muted: string;
 };
