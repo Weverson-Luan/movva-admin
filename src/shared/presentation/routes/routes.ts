@@ -33,6 +33,13 @@ const ROUTES = {
   novoFornecedor: "/fornecedores/novo",
   /** Use com `generatePath(ROUTES.editarFornecedor, { id })`. */
   editarFornecedor: "/fornecedores/:id",
+  /** Feature flags da empresa: o que os motoristas veem no app. */
+  funcionalidades: "/funcionalidades",
+  novaFuncionalidade: "/funcionalidades/nova",
+  /** Use com `generatePath(ROUTES.editarFuncionalidade, { id })`. */
+  editarFuncionalidade: "/funcionalidades/:id",
+  /** Quem usa a funcionalidade. Use com `generatePath(ROUTES.motoristasDaFuncionalidade, { id })`. */
+  motoristasDaFuncionalidade: "/funcionalidades/:id/motoristas",
 } as const;
 
 /** Página dentro de um grupo do menu (ex.: Tipos de atividade, em Configurações). */
@@ -49,7 +56,7 @@ type MenuItem =
   { label: string; path: string; icon: LucideIcon } | { label: string; icon: LucideIcon; itens: MenuSubItem[] };
 
 // Itens do menu lateral, na ordem em que aparecem. "Configurações" reúne os cadastros e regras que mudam
-// o app: tipos de atividade e os subgrupos "Abastecimento" (postos, combustíveis, formas de pagamento)
+// o app: funcionalidades, tipos de atividade e os subgrupos "Abastecimento" (postos, combustíveis, formas de pagamento)
 // e "Manutenção" (tipos de manutenção, fornecedores).
 const MENU_ITEMS: MenuItem[] = [
   { label: "Dashboard", path: ROUTES.dashboard, icon: LayoutDashboard },
@@ -59,6 +66,7 @@ const MENU_ITEMS: MenuItem[] = [
     label: "Configurações",
     icon: Settings,
     itens: [
+      { label: "Funcionalidades", path: ROUTES.funcionalidades },
       { label: "Tipos de atividade", path: ROUTES.tiposAtividades },
       {
         label: "Abastecimento",

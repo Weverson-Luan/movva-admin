@@ -21,6 +21,8 @@ type TabelaProps<T> = {
   textoVazio: string;
   /** Clique na linha ou no nome. Sem ele, a linha não é clicável. */
   onAbrir?: (id: string) => void;
+  /** Linhas que abrem; as demais ficam sem clique e sem lápis. Sem ele, com `onAbrir`, todas abrem. */
+  podeAbrir?: (item: T) => boolean;
   /** Mostra o lápis no fim da linha: abrir é editar. Recebe o nome lido pelo leitor de tela. */
   nomeParaEditar?: (item: T) => string;
 };

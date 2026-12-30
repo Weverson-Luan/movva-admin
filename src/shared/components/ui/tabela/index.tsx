@@ -10,8 +10,17 @@ import { tabelaVariants } from "./tabela.variants";
 
 // Formato padrão das listas do painel: cabeçalho, linhas fantasma, vazio e linha que abre o item.
 // O rodapé é o `Pagination`, logo abaixo, na View.
-const Tabela = <T,>({ colunas, itens, idDoItem, isLoading, textoVazio, onAbrir, nomeParaEditar }: TabelaProps<T>) => {
-  const styles = tabelaVariants({ clicavel: onAbrir !== undefined });
+const Tabela = <T,>({
+  colunas,
+  itens,
+  idDoItem,
+  isLoading,
+  textoVazio,
+  onAbrir,
+  podeAbrir,
+  nomeParaEditar,
+}: TabelaProps<T>) => {
+  const styles = tabelaVariants();
   const temLapis = onAbrir !== undefined && nomeParaEditar !== undefined;
   const totalDeColunas = colunas.length + (temLapis ? 1 : 0);
 
@@ -45,11 +54,11 @@ const Tabela = <T,>({ colunas, itens, idDoItem, isLoading, textoVazio, onAbrir, 
 
     return itens.map((item) => {
       const id = idDoItem(item);
-      const abrir = onAbrir ? () => onAbrir(id) : undefined;
+      const abrir = onAbrir && (podeAbrir?.(item) ?? true) ? () => onAbrir(id) : undefined;
 
       return (
         // Clique na linha é atalho do mouse; no teclado, o nome é um botão que faz o mesmo.
-        <tr key={id} className={styles.row()} onClick={abrir}>
+        <tr key={id} className={styles.row({ clicavel: abrir !== undefined })} onClick={abrir}>
           {colunas.map(({ titulo, renderizar, tom, isInterativa }, indice) => (
             // biome-ignore lint/a11y/useKeyWithClickEvents: só barra o clique do mouse; no teclado a linha não abre.
             <td key={titulo} className={styles.cell({ tom })} onClick={isInterativa ? naoAbrirLinha : undefined}>
@@ -73,17 +82,19 @@ const Tabela = <T,>({ colunas, itens, idDoItem, isLoading, textoVazio, onAbrir, 
           ))}
           {temLapis ? (
             <td className={styles.cell({ class: styles.actionCell() })}>
-              <button
-                type="button"
-                className={styles.editButton()}
-                aria-label={`Editar ${nomeParaEditar(item)}`}
-                onClick={(event) => {
-                  naoAbrirLinha(event);
-                  onAbrir(id);
-                }}
-              >
-                <Pencil size={16} aria-hidden />
-              </button>
+              {abrir ? (
+                <button
+                  type="button"
+                  className={styles.editButton()}
+                  aria-label={`Editar ${nomeParaEditar(item)}`}
+                  onClick={(event) => {
+                    naoAbrirLinha(event);
+                    abrir();
+                  }}
+                >
+                  <Pencil size={16} aria-hidden />
+                </button>
+              ) : null}
             </td>
           ) : null}
         </tr>

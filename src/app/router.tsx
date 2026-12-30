@@ -11,13 +11,17 @@ import DashboardRoute from "./routes/dashboard";
 import DetalheMotoristaRoute from "./routes/detalhe-motorista";
 import DetalheViagemRoute from "./routes/detalhe-viagem";
 import EditarFornecedorRoute from "./routes/editar-fornecedor";
+import EditarFuncionalidadeRoute from "./routes/editar-funcionalidade";
 import EditarPostoRoute from "./routes/editar-posto";
 import EditarTipoAtividadeRoute from "./routes/editar-tipo-atividade";
 import FormasPagamentoRoute from "./routes/formas-pagamento";
 import FornecedoresRoute from "./routes/fornecedores";
+import FuncionalidadesRoute from "./routes/funcionalidades";
 import LoginRoute from "./routes/login";
 import MotoristasRoute from "./routes/motoristas";
+import MotoristasDaFuncionalidadeRoute from "./routes/motoristas-da-funcionalidade";
 import NovaFormaPagamentoRoute from "./routes/nova-forma-pagamento";
+import NovaFuncionalidadeRoute from "./routes/nova-funcionalidade";
 import NovaViagemRoute from "./routes/nova-viagem";
 import NovoCombustivelRoute from "./routes/novo-combustivel";
 import NovoFornecedorRoute from "./routes/novo-fornecedor";
@@ -63,6 +67,10 @@ const router = createBrowserRouter([
           { path: ROUTES.fornecedores, element: <FornecedoresRoute /> },
           { path: ROUTES.novoFornecedor, element: <NovoFornecedorRoute /> },
           { path: ROUTES.editarFornecedor, element: <EditarFornecedorRoute /> },
+          { path: ROUTES.funcionalidades, element: <FuncionalidadesRoute /> },
+          { path: ROUTES.novaFuncionalidade, element: <NovaFuncionalidadeRoute /> },
+          { path: ROUTES.editarFuncionalidade, element: <EditarFuncionalidadeRoute /> },
+          { path: ROUTES.motoristasDaFuncionalidade, element: <MotoristasDaFuncionalidadeRoute /> },
         ],
       },
     ],
