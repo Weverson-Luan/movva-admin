@@ -1,16 +1,13 @@
 /**
  * IMPORTS
  */
-import { Search } from "lucide-react";
 import type { FC, FormEvent } from "react";
-import { SeletorDeMotoristas } from "@/modules/feature-flags/components/seletor-de-motoristas";
+import { QuemRecebeCard } from "@/modules/feature-flags/components/quem-recebe-card";
 import type { NovaFeatureFlagViewModel } from "@/modules/feature-flags/presentation/view-model/use-nova-feature-flag-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
-import { Input } from "@/shared/components/ui/input";
 import { InputControlled } from "@/shared/components/ui/input/input-controlled";
 import { PageHeader } from "@/shared/components/ui/page-header";
-import { Pagination } from "@/shared/components/ui/pagination";
 import { SelectControlled } from "@/shared/components/ui/select/select-controlled";
 
 const NovaFeatureFlagView: FC<NovaFeatureFlagViewModel> = ({
@@ -85,30 +82,16 @@ const NovaFeatureFlagView: FC<NovaFeatureFlagViewModel> = ({
           </div>
         </Card>
 
-        <Card>
-          <CardHeader title="Quem recebe" description={resumoMotoristas} />
-          <div className="flex flex-col gap-5">
-            <Input
-              label="Buscar motorista"
-              type="search"
-              placeholder="Nome ou matrícula"
-              icon={<Search size={18} aria-hidden />}
-              value={busca}
-              onChange={(event) => onBuscar(event.target.value)}
-              onKeyDown={(event) => {
-                // Enter na busca não envia o formulário.
-                if (event.key === "Enter") event.preventDefault();
-              }}
-            />
-            <SeletorDeMotoristas
-              motoristas={motoristas}
-              isLoading={isCarregandoMotoristas}
-              textoVazio={textoVazio}
-              onAlternarMotorista={onAlternarMotorista}
-            />
-            {paginacao.total > 0 ? <Pagination {...paginacao} /> : null}
-          </div>
-        </Card>
+        <QuemRecebeCard
+          resumo={resumoMotoristas}
+          busca={busca}
+          onBuscar={onBuscar}
+          motoristas={motoristas}
+          isLoading={isCarregandoMotoristas}
+          textoVazio={textoVazio}
+          paginacao={paginacao}
+          onAlternarMotorista={onAlternarMotorista}
+        />
 
         <div className="flex justify-end gap-3">
           <Button type="button" appearance="ghost" onClick={onCancelar} disabled={isSubmitting}>

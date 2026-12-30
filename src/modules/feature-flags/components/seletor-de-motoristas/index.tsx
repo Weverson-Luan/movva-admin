@@ -5,7 +5,7 @@ import { Switch } from "@/shared/components/ui/switch";
 import { Tabela } from "@/shared/components/ui/tabela";
 import type { SeletorDeMotoristasProps } from "./interface";
 
-// Um motorista por linha: o interruptor diz se ele já recebe a funcionalidade ao criar.
+// Um motorista por linha: o interruptor diz se ele recebe a funcionalidade.
 const SeletorDeMotoristas = ({ motoristas, isLoading, textoVazio, onAlternarMotorista }: SeletorDeMotoristasProps) => {
   return (
     <Tabela
@@ -24,6 +24,7 @@ const SeletorDeMotoristas = ({ motoristas, isLoading, textoVazio, onAlternarMoto
               checked={motorista.isEscolhido}
               onCheckedChange={(isEscolhido) => onAlternarMotorista(motorista.usuarioId, isEscolhido)}
               label={`Funcionalidade para ${motorista.nome}`}
+              disabled={motorista.isAlterando}
             />
           ),
         },

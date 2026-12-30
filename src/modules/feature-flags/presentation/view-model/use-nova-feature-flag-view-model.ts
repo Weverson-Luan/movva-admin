@@ -30,6 +30,8 @@ type MotoristaSelecionavelItem = {
   nome: string;
   matricula: string;
   isEscolhido: boolean;
+  /** Está sendo salvo agora (só na edição: na criação, tudo vai junto no fim). */
+  isAlterando?: boolean;
 };
 
 type NovaFeatureFlagViewModel = {

@@ -2,6 +2,7 @@
  * IMPORTS
  */
 import type { FC, FormEvent } from "react";
+import { QuemRecebeCard } from "@/modules/feature-flags/components/quem-recebe-card";
 import type { EditarFeatureFlagViewModel } from "@/modules/feature-flags/presentation/view-model/use-editar-feature-flag-view-model";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardHeader } from "@/shared/components/ui/card";
@@ -16,6 +17,7 @@ const EditarFeatureFlagView: FC<EditarFeatureFlagViewModel> = ({
   control,
   isCarregando,
   isNaoEncontrada,
+  quemRecebe,
   isSubmitting,
   onVoltar,
   onSubmit,
@@ -37,37 +39,42 @@ const EditarFeatureFlagView: FC<EditarFeatureFlagViewModel> = ({
           </Button>
         </div>
       ) : (
-        <form className="flex flex-col gap-6 p-8" onSubmit={handleSubmit} noValidate>
-          <Card>
-            <CardHeader title="Funcionalidade" description="A chave não muda: é por ela que o app a reconhece." />
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <InputControlled
-                control={control}
-                name="nome"
-                label="Nome"
-                placeholder="Ex.: Checklist do veículo"
-                disabled={isCarregando}
-              />
-              <Input label="Chave" value={chave} disabled readOnly />
-              <InputControlled
-                control={control}
-                name="descricao"
-                label="Descrição (opcional)"
-                placeholder="Ex.: Checklist do veículo antes da viagem"
-                disabled={isCarregando}
-              />
-            </div>
-          </Card>
+        <div className="flex flex-col gap-6 p-8">
+          <form className="flex flex-col gap-6" onSubmit={handleSubmit} noValidate>
+            <Card>
+              <CardHeader title="Funcionalidade" description="A chave não muda: é por ela que o app a reconhece." />
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <InputControlled
+                  control={control}
+                  name="nome"
+                  label="Nome"
+                  placeholder="Ex.: Checklist do veículo"
+                  disabled={isCarregando}
+                />
+                <Input label="Chave" value={chave} disabled readOnly />
+                <InputControlled
+                  control={control}
+                  name="descricao"
+                  label="Descrição (opcional)"
+                  placeholder="Ex.: Checklist do veículo antes da viagem"
+                  disabled={isCarregando}
+                />
+              </div>
+            </Card>
 
-          <div className="flex justify-end gap-3">
-            <Button type="button" appearance="ghost" onClick={onVoltar} disabled={isSubmitting}>
-              Cancelar
-            </Button>
-            <Button type="submit" isLoading={isSubmitting} disabled={isCarregando}>
-              Salvar alterações
-            </Button>
-          </div>
-        </form>
+            <div className="flex justify-end gap-3">
+              <Button type="button" appearance="ghost" onClick={onVoltar} disabled={isSubmitting}>
+                Cancelar
+              </Button>
+              <Button type="submit" isLoading={isSubmitting} disabled={isCarregando}>
+                Salvar alterações
+              </Button>
+            </div>
+          </form>
+
+          {/* Fora do formulário: vincular ou desvincular já salva. */}
+          <QuemRecebeCard {...quemRecebe} />
+        </div>
       )}
     </section>
   );

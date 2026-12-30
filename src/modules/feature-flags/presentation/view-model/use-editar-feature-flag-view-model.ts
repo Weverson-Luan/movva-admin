@@ -12,6 +12,10 @@ import {
   type EditarFeatureFlagFormData,
   editarFeatureFlagSchema,
 } from "@/modules/feature-flags/presentation/schemas/feature-flag.schema";
+import {
+  type QuemRecebeViewModel,
+  useQuemRecebeViewModel,
+} from "@/modules/feature-flags/presentation/view-model/use-quem-recebe-view-model";
 import { useSessionStore } from "@/shared/data/store/session/session-store";
 import { PARAMETRO_EMPRESA } from "@/shared/presentation/routes/parametro-empresa";
 import { ROUTES } from "@/shared/presentation/routes/routes";
@@ -25,6 +29,8 @@ type EditarFeatureFlagViewModel = {
   isCarregando: boolean;
   /** Não existe, é do sistema ou falta a empresa na URL do admin: nada a editar. */
   isNaoEncontrada: boolean;
+  /** Motoristas vinculados: cada mudança é salva na hora, sem o "Salvar alterações". */
+  quemRecebe: QuemRecebeViewModel;
   isSubmitting: boolean;
   onVoltar: () => void;
   onSubmit: () => void;
@@ -44,6 +50,8 @@ const useEditarFeatureFlagViewModel = (): EditarFeatureFlagViewModel => {
   const { data, isLoading } = useFeatureFlagsDaEmpresa(empresaId, !isSemEmpresa);
   // Só as criadas pela empresa são editáveis: as do sistema ficam com o admin.
   const featureFlag = data?.find(({ id, empresaId: dona }) => id === featureFlagId && dona !== null);
+
+  const quemRecebe = useQuemRecebeViewModel(featureFlagId, empresaId, featureFlag !== undefined);
 
   // Sem nome ainda (criada antes do campo existir): o campo vem vazio para a pessoa preencher.
   const formulario = useMemo(
@@ -77,11 +85,12 @@ const useEditarFeatureFlagViewModel = (): EditarFeatureFlagViewModel => {
 
   return {
     titulo: featureFlag ? nomeDaFeatureFlag(featureFlag) : "Editar funcionalidade",
-    subtitulo: "Nome e descrição que aparecem no painel.",
+    subtitulo: "Nome, descrição e os motoristas que recebem.",
     chave: featureFlag?.chave ?? "",
     control,
     isCarregando: !isSemEmpresa && isLoading,
     isNaoEncontrada: !featureFlag && (isSemEmpresa || !isLoading),
+    quemRecebe,
     isSubmitting: editarFeatureFlag.isPending,
     onVoltar: voltarParaLista,
     onSubmit: () => void onSubmit(),
