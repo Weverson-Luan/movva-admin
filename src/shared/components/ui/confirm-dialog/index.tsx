@@ -3,9 +3,9 @@
  */
 import { useId } from "react";
 import { Button } from "@/shared/components/ui/button";
+import { useDialogNativo } from "@/shared/utils/use-dialog-nativo";
 import { confirmDialogVariants } from "./confirm-dialog.variants";
 import type { ConfirmDialogProps } from "./interface";
-import { useDialogNativo } from "./use-dialog-nativo";
 
 // Pergunta de confirmação em modal (sair, excluir...), com conteúdo extra opcional (ex.: um campo).
 // Enquanto confirma, não fecha.

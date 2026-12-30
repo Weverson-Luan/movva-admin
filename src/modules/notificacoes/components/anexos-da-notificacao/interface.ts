@@ -7,11 +7,20 @@ type AnexosDaNotificacaoProps = {
   anexos: AnexoEnviadoItem[];
 };
 
+type AnexoItemProps = {
+  anexo: AnexoEnviadoItem;
+};
+
 type VisualizacaoDoAnexoProps = {
   anexo: AnexoEnviadoItem;
+  /** O navegador não conseguiu mostrar o arquivo. */
+  isFalha: boolean;
+  onFalha: () => void;
+  /** Clique na foto: abre no modal. */
+  onAmpliar: () => void;
 };
 
 /**
  * EXPORTS
  */
-export type { AnexosDaNotificacaoProps, VisualizacaoDoAnexoProps };
+export type { AnexoItemProps, AnexosDaNotificacaoProps, VisualizacaoDoAnexoProps };

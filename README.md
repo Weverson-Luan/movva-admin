@@ -112,7 +112,8 @@ então o F5 sempre busca de novo. Ícone e cor por ação em `components/operati
 - `/notificacoes`: o que foi enviado aos motoristas da empresa (`GET /notificacoes`), uma linha por
   motorista, com a leitura ou a ciência. Gestor vê a própria empresa; admin sem empresa escolhe entre as ativas.
 - `/notificacoes/:id`: abre ao clicar na linha (`GET /notificacoes/:id`). Mostra a mensagem inteira, a leitura, a
-  ciência e os anexos, com foto, vídeo e áudio na própria página; o PDF abre em outra aba. Não marca como lida.
+  ciência e os anexos, com foto (amplia em modal), vídeo e áudio na própria página; o PDF abre em outra aba. Se a ciência
+  foi confirmada, mostra também a foto do reconhecimento facial (`fotoCienciaUrl`, que só vem no detalhe). Não marca como lida.
 - `/notificacoes/nova`: título, assunto, mensagem, ciência com reconhecimento facial e até 5 anexos de 25 MB
   (foto, vídeo, áudio ou PDF), para todos os motoristas ativos ou os escolhidos. Vai tudo numa chamada só
   (`POST /notificacoes`, multipart): ou todos recebem com os anexos, ou ninguém recebe.

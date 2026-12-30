@@ -5,7 +5,7 @@ import { type MouseEvent, type SyntheticEvent, useEffect, useRef } from "react";
 
 // Liga o <dialog> nativo ao estado `aberto`: o navegador cuida do foco, do Esc e da camada por cima.
 // Esc e clique fora não fecham sozinhos; passam por `onCancelar` (quem manda é o estado do ViewModel).
-const useDialogNativo = (aberto: boolean, onCancelar: () => void, bloqueado: boolean) => {
+const useDialogNativo = (aberto: boolean, onCancelar: () => void, bloqueado = false) => {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

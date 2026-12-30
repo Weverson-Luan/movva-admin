@@ -4,6 +4,7 @@
 import { ArrowLeft } from "lucide-react";
 import type { FC } from "react";
 import { AnexosDaNotificacao } from "@/modules/notificacoes/components/anexos-da-notificacao";
+import { FotoDaCiencia } from "@/modules/notificacoes/components/foto-da-ciencia";
 import { SituacaoBadge } from "@/modules/notificacoes/components/situacao-badge";
 import type { DetalheNotificacaoViewModel } from "@/modules/notificacoes/presentation/view-model/use-detalhe-notificacao-view-model";
 import { Button } from "@/shared/components/ui/button";
@@ -49,6 +50,13 @@ const DetalheNotificacaoView: FC<DetalheNotificacaoViewModel> = ({
                 ))}
               </dl>
             </Card>
+
+            {notificacao.fotoDaCiencia ? (
+              <Card>
+                <CardHeader title="Reconhecimento facial" description={notificacao.fotoDaCiencia.legenda} />
+                <FotoDaCiencia foto={notificacao.fotoDaCiencia} />
+              </Card>
+            ) : null}
 
             <Card>
               <CardHeader title="Anexos" description="Na ordem em que o motorista vê no app." />

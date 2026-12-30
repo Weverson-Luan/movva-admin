@@ -19,10 +19,14 @@ const anexosDaNotificacaoVariants = tv({
 
 const visualizacaoDoAnexoVariants = tv({
   slots: {
-    image: "max-h-128 max-w-full self-start rounded-brand object-contain",
-    video: "max-h-128 w-full max-w-3xl rounded-brand bg-background",
+    imageButton:
+      "max-w-full cursor-zoom-in self-start rounded-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+    image: "max-h-128 max-w-full rounded-brand object-contain",
+    // Largura toda do card; o limite de altura só segura vídeo em pé, para os controles caberem na tela.
+    video: "max-h-[85vh] w-full rounded-brand bg-background",
     audio: "w-full max-w-xl",
     failure: "text-sm text-muted",
+    failureLink: "font-medium text-primary hover:underline",
   },
 });
 

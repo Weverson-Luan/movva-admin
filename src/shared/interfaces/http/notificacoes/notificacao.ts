@@ -35,6 +35,12 @@ type NotificacaoDaEmpresaResponse = {
   nomeMotorista: string;
 };
 
+/** Detalhe da notificação (contrato `NotificacaoDetalhada`): a da lista, com a foto da ciência. */
+type NotificacaoDetalhadaResponse = NotificacaoDaEmpresaResponse & {
+  /** Foto do reconhecimento facial da ciência. null = não exigida ou ainda pendente. */
+  fotoCienciaUrl: string | null;
+};
+
 /** Query de GET /notificacoes. `empresaId` só para o admin sem empresa. */
 type ListarNotificacoesRequest = {
   pagina: number;
@@ -71,6 +77,7 @@ export type {
   ListarNotificacoesRequest,
   NotificacaoAnexoResponse,
   NotificacaoDaEmpresaResponse,
+  NotificacaoDetalhadaResponse,
   NotificacaoEnviadaResponse,
   TipoAnexoNotificacao,
   TipoNotificacao,

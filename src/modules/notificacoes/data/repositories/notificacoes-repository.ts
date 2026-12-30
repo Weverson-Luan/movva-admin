@@ -8,6 +8,7 @@ import type {
   EnviarNotificacaoRequest,
   ListarNotificacoesRequest,
   NotificacaoDaEmpresaResponse,
+  NotificacaoDetalhadaResponse,
   NotificacaoEnviadaResponse,
 } from "@/shared/interfaces/http/notificacoes/notificacao";
 
@@ -27,8 +28,8 @@ class NotificacoesRepository implements INotificacoesRepository {
     return data.data;
   }
 
-  async buscarPorId(notificacaoId: string): Promise<NotificacaoDaEmpresaResponse> {
-    const { data } = await this.http.get<ApiResponse<NotificacaoDaEmpresaResponse>>(`/notificacoes/${notificacaoId}`);
+  async buscarPorId(notificacaoId: string): Promise<NotificacaoDetalhadaResponse> {
+    const { data } = await this.http.get<ApiResponse<NotificacaoDetalhadaResponse>>(`/notificacoes/${notificacaoId}`);
     return data.data;
   }
 

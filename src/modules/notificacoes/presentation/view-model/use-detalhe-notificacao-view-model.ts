@@ -14,6 +14,7 @@ import {
 import type {
   NotificacaoAnexoResponse,
   NotificacaoDaEmpresaResponse,
+  NotificacaoDetalhadaResponse,
   TipoAnexoNotificacao,
 } from "@/shared/interfaces/http/notificacoes/notificacao";
 import { ROUTES } from "@/shared/presentation/routes/routes";
@@ -29,6 +30,15 @@ type AnexoEnviadoItem = {
   href: string;
 };
 
+/** Foto do reconhecimento facial feito na ciência. */
+type FotoDaCienciaItem = {
+  href: string;
+  /** Título do modal e texto alternativo da foto. */
+  descricao: string;
+  /** "Foto tirada pelo motorista ao confirmar a ciência, em 10/12/2026 08:15." */
+  legenda: string;
+};
+
 type DetalheNotificacaoViewModel = {
   titulo: string;
   subtitulo: string;
@@ -40,6 +50,8 @@ type DetalheNotificacaoViewModel = {
     situacao: SituacaoNotificacao;
     campos: { rotulo: string; valor: string }[];
     anexos: AnexoEnviadoItem[];
+    /** null = ciência não exigida ou ainda pendente. */
+    fotoDaCiencia: FotoDaCienciaItem | null;
   } | null;
   onVoltar: () => void;
 };
@@ -61,6 +73,15 @@ const toAnexoEnviadoItem = (anexo: NotificacaoAnexoResponse): AnexoEnviadoItem =
 const descreverCiencia = ({ exigeReconhecimentoFacial, cienciaEm }: NotificacaoDaEmpresaResponse) => {
   if (!exigeReconhecimentoFacial) return "Não exigida";
   return cienciaEm ? formatarDataHora(cienciaEm) : "Pendente";
+};
+
+const toFotoDaCiencia = (notificacao: NotificacaoDetalhadaResponse): FotoDaCienciaItem | null => {
+  if (!notificacao.fotoCienciaUrl) return null;
+  return {
+    href: notificacao.fotoCienciaUrl,
+    descricao: `Foto da ciência de ${notificacao.nomeMotorista}`,
+    legenda: `Foto tirada pelo motorista ao confirmar a ciência, em ${formatarDataHora(notificacao.cienciaEm)}.`,
+  };
 };
 
 const toCampos = (notificacao: NotificacaoDaEmpresaResponse) => [
@@ -90,6 +111,7 @@ const useDetalheNotificacaoViewModel = (): DetalheNotificacaoViewModel => {
           situacao: situacaoDaNotificacao(notificacao),
           campos: toCampos(notificacao),
           anexos: notificacao.anexos.map(toAnexoEnviadoItem),
+          fotoDaCiencia: toFotoDaCiencia(notificacao),
         }
       : null,
     onVoltar: () => navigate({ pathname: ROUTES.notificacoes, search: searchParams.toString() }),
@@ -99,5 +121,5 @@ const useDetalheNotificacaoViewModel = (): DetalheNotificacaoViewModel => {
 /**
  * EXPORTS
  */
-export type { AnexoEnviadoItem, DetalheNotificacaoViewModel };
+export type { AnexoEnviadoItem, DetalheNotificacaoViewModel, FotoDaCienciaItem };
 export { useDetalheNotificacaoViewModel };
