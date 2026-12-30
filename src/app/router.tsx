@@ -33,6 +33,7 @@ import NovoPostoRoute from "./routes/novo-posto";
 import NovoTipoAtividadeRoute from "./routes/novo-tipo-atividade";
 import NovoTipoManutencaoRoute from "./routes/novo-tipo-manutencao";
 import PostosRoute from "./routes/postos";
+import SenhaSuporteRoute from "./routes/senha-suporte";
 import TiposAtividadesRoute from "./routes/tipos-atividades";
 import TiposManutencaoRoute from "./routes/tipos-manutencao";
 import ViagensRoute from "./routes/viagens";
@@ -74,6 +75,7 @@ const router = createBrowserRouter([
           { path: ROUTES.novaFuncionalidade, element: <NovaFuncionalidadeRoute /> },
           { path: ROUTES.editarFuncionalidade, element: <EditarFuncionalidadeRoute /> },
           { path: ROUTES.motoristasDaFuncionalidade, element: <MotoristasDaFuncionalidadeRoute /> },
+          { path: ROUTES.senhaSuporte, element: <SenhaSuporteRoute /> },
           { path: ROUTES.notificacoes, element: <NotificacoesRoute /> },
           { path: ROUTES.novaNotificacao, element: <NovaNotificacaoRoute /> },
           { path: ROUTES.detalheNotificacao, element: <DetalheNotificacaoRoute /> },

@@ -12,6 +12,10 @@ import type {
   DefinirFeatureFlagDoMotoristaRequest,
   MotoristasDaFeatureFlagResponse,
 } from "@/shared/interfaces/http/feature-flags/motoristas-da-feature-flag";
+import type {
+  DefinirSenhaSuporteRequest,
+  SenhaSuporteResponse,
+} from "@/shared/interfaces/http/feature-flags/senha-suporte";
 
 interface IFeatureFlagsRepository {
   /** Todas as funcionalidades, com o que está ligado na empresa. */
@@ -41,6 +45,10 @@ interface IFeatureFlagsRepository {
   ): Promise<void>;
   /** Apaga o valor próprio: o motorista volta a seguir a empresa. */
   removerDoMotorista(featureFlagId: string, usuarioId: string): Promise<void>;
+  /** Diz se a empresa já tem senha do suporte. */
+  buscarSenhaSuporte(params: ListarFeatureFlagsDaEmpresaRequest): Promise<SenhaSuporteResponse>;
+  /** Define ou troca a senha que o suporte digita no app do motorista. */
+  definirSenhaSuporte(dados: DefinirSenhaSuporteRequest): Promise<SenhaSuporteResponse>;
 }
 
 /**

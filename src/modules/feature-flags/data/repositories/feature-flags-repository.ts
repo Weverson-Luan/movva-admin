@@ -15,6 +15,10 @@ import type {
   DefinirFeatureFlagDoMotoristaRequest,
   MotoristasDaFeatureFlagResponse,
 } from "@/shared/interfaces/http/feature-flags/motoristas-da-feature-flag";
+import type {
+  DefinirSenhaSuporteRequest,
+  SenhaSuporteResponse,
+} from "@/shared/interfaces/http/feature-flags/senha-suporte";
 
 class FeatureFlagsRepository implements IFeatureFlagsRepository {
   constructor(private readonly http: AxiosInstance) {}
@@ -74,6 +78,21 @@ class FeatureFlagsRepository implements IFeatureFlagsRepository {
 
   async removerDoMotorista(featureFlagId: string, usuarioId: string): Promise<void> {
     await this.http.delete(`/feature-flags/${featureFlagId}/usuarios/${usuarioId}`);
+  }
+
+  async buscarSenhaSuporte(params: ListarFeatureFlagsDaEmpresaRequest): Promise<SenhaSuporteResponse> {
+    const { data } = await this.http.get<ApiResponse<SenhaSuporteResponse>>("/feature-flags/empresa/senha-suporte", {
+      params,
+    });
+    return data.data;
+  }
+
+  async definirSenhaSuporte(dados: DefinirSenhaSuporteRequest): Promise<SenhaSuporteResponse> {
+    const { data } = await this.http.put<ApiResponse<SenhaSuporteResponse>>(
+      "/feature-flags/empresa/senha-suporte",
+      dados,
+    );
+    return data.data;
   }
 }
 
